@@ -1,0 +1,98 @@
+Interactive Presentation                  # Beyond Earth – An Interactive Solar System
+├─ Context                                # Explore the Solar System through immersive storytelling.
+├─ Objective                              # Make astronomy engaging and visually understandable.
+├─ Audience                               # Curious learners and space enthusiasts.
+├─ Design Approach                        # Mobile-first immersive experience.
+├─ Visual Identity
+│  ├─ Aesthetic                           # Cinematic space exploration.
+│  ├─ Colour Palette                      # Deep black, cosmic blue, violet and luminous white.
+│  ├─ Typography                          # Futuristic headings and minimalist body text.
+│  └─ Imagery                             # Planetary textures, nebulae and starfields.
+├─ Opening Experience
+│  ├─ Title                               # “Beyond Earth.”
+│  ├─ Subtitle                            # A journey through our cosmic neighbourhood.
+│  ├─ Environment                         # Immersive full-screen 3D starfield.
+│  └─ Begin Exploration                   # Initiate cinematic space travel.
+├─ Solar System
+│  ├─ Sun                                 # The gravitational centre of our Solar System.
+│  ├─ Mercury                             # The smallest planet.
+│  ├─ Venus                               # A world of extreme temperatures.
+│  ├─ Earth                               # Our living planet.
+│  ├─ Mars                                # The mysterious red planet.
+│  ├─ Jupiter                             # The largest planetary giant.
+│  ├─ Saturn                              # The spectacular ringed planet.
+│  ├─ Uranus                              # The sideways ice giant.
+│  └─ Neptune                             # The distant and turbulent blue world.
+├─ Planetary Exploration
+│  ├─ Planet Selection                    # Tap a planet or select through navigation.
+│  ├─ Camera Transition                   # Cinematic movement towards the selected planet.
+│  ├─ Planet Rotation                     # Swipe to examine planetary surfaces.
+│  ├─ Information Panel                   # Expandable bottom sheet with planetary facts.
+│  ├─ Size Comparison                     # Responsive relative planetary diameters.
+│  └─ Orbital Visualisation               # Illustrative planetary orbital movement.
+├─ Mobile-First Interface
+│  ├─ Viewport                            # Full-screen portrait-oriented experience.
+│  ├─ Navigation                          # Horizontally scrollable planetary selector.
+│  ├─ Information                         # Expandable bottom sheets.
+│  ├─ Controls                            # Compact and thumb-accessible floating controls.
+│  ├─ Touch Gestures                      # Tap, swipe, drag and pinch-to-zoom.
+│  ├─ Safe Areas                          # Accommodate notches and system navigation areas.
+│  ├─ Touch Targets                       # Minimum 44 × 44 CSS pixels for primary controls.
+│  ├─ Landscape Support                   # Adapt interface to horizontal orientation.
+│  └─ Desktop Adaptation                  # Expanded panels and mouse-based interactions.
+├─ Interactive Controls
+│  ├─ Orbit Controls                      # Rotate, pan and zoom the environment.
+│  ├─ Time Control                        # Pause or adjust simulated orbital speed.
+│  ├─ Planet Navigation                   # Navigate directly between celestial bodies.
+│  ├─ Information Toggle                 # Show or hide planetary information.
+│  └─ Reset View                          # Restore the Solar System overview.
+├─ Closing Experience
+│  ├─ Camera Perspective                  # Gradually zoom out from the Solar System.
+│  └─ Message                             # “The universe is vast. Stay curious.”
+├─ Ambient Experience
+│  ├─ Starfield                           # Procedurally generated cosmic background.
+│  ├─ Atmospheric Effects                 # Planetary glow and atmospheric scattering.
+│  ├─ Lighting                            # Simulated sunlight and planetary shadows.
+│  ├─ Motion                              # Continuous planetary rotation and orbital movement.
+│  └─ Background Audio                    # Optional atmospheric space soundscape.
+├─ Technology
+│  ├─ HTML                                # Semantic educational content.
+│  ├─ CSS                                 # Mobile-first styling and responsive layouts.
+│  ├─ Vanilla JavaScript                  # Experience orchestration and simulation logic.
+│  ├─ GSAP                                # Cinematic camera and interface transitions.
+│  ├─ Three.js                            # Interactive planetary environments.
+│  ├─ OrbitControls                       # Touch and pointer-based camera navigation.
+│  ├─ WebGL                               # GPU-accelerated 3D rendering.
+│  ├─ GLSL                                # Atmospheric shaders and cosmic effects.
+│  ├─ Pointer Events                      # Unified touch and mouse interactions.
+│  ├─ Resize Observer                     # Responsive canvas and interface sizing.
+│  └─ Web Audio API                       # Optional ambient audio management.
+├─ Asset Compilation
+│  ├─ Planetary Textures                  # Accurate and appropriately licensed surface imagery.
+│  ├─ Astronomical Data                   # Verified planetary characteristics.
+│  ├─ Geometry                            # Procedurally generated celestial objects.
+│  └─ Audio                               # Original or appropriately licensed soundscape.
+├─ Mobile Performance
+│  ├─ Adaptive Rendering                  # Adjust graphics quality to device capabilities.
+│  ├─ Pixel Ratio                         # Cap rendering resolution to reduce GPU workload.
+│  ├─ Texture Optimisation                # Compressed and appropriately sized textures.
+│  ├─ Geometry Optimisation               # Lightweight planetary meshes.
+│  ├─ Particle Budget                     # Limit decorative particles on weaker devices.
+│  ├─ Shader Complexity                   # Simplify expensive atmospheric effects.
+│  ├─ Render Lifecycle                    # Pause rendering when the page is inactive.
+│  └─ Resource Management                 # Dispose of unused graphics and animations.
+├─ Accessibility
+│  ├─ Readability                         # Comfortable typography and sufficient contrast.
+│  ├─ Touch Alternatives                  # Provide controls alongside gesture interactions.
+│  ├─ Keyboard Navigation                 # Accessible controls and visible focus indicators.
+│  ├─ Reduced Motion                      # Simplified transitions and optional orbital motion.
+│  ├─ Semantic Content                    # Planetary information independent of the 3D canvas.
+│  └─ WebGL Fallback                      # Complete interactive 2D planetary presentation.
+└─ Implementation
+   ├─ Output                              # drafts/ip01.html.
+   ├─ Architecture                        # Internally modular and framework-free.
+   ├─ Design Priority                     # Mobile first with progressive desktop enhancement.
+   ├─ Dependencies                        # Embedded and version-pinned libraries.
+   ├─ Assets                              # Optimised and embedded resources.
+   ├─ Offline Support                     # Independent browser-based experience.
+   └─ Deployment                          # Compatible with GitHub Pages.
