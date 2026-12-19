@@ -1,98 +1,155 @@
-Interactive Presentation                  # Beyond Earth – An Interactive Solar System
-├─ Context                                # Explore the Solar System through immersive storytelling.
-├─ Objective                              # Make astronomy engaging and visually understandable.
+Interactive Presentation                  # Beyond Earth — A Field Guide to Our Solar System
+├─ Context                                # An immersive educational journey through our Solar System.
+├─ Objective                              # Understand planetary characteristics, orbital order and relative sizes.
 ├─ Audience                               # Curious learners and space enthusiasts.
-├─ Design Approach                        # Mobile-first immersive experience.
+├─ Design Approach                        # Mobile-first planetarium experience rather than a dashboard.
 ├─ Visual Identity
-│  ├─ Aesthetic                           # Cinematic space exploration.
-│  ├─ Colour Palette                      # Deep black, cosmic blue, violet and luminous white.
-│  ├─ Typography                          # Futuristic headings and minimalist body text.
-│  └─ Imagery                             # Planetary textures, nebulae and starfields.
+│  ├─ Aesthetic                           # Cinematic astronomy with editorial storytelling.
+│  ├─ Colour Palette                      # Near-black, warm sunlight and world-specific colours.
+│  ├─ Typography                          # Large editorial headlines and readable supporting text.
+│  ├─ Imagery                             # Planetary artwork, sparse starfields and fine orbit lines.
+│  └─ Composition                         # Give each celestial body the dominant visual space.
 ├─ Opening Experience
+│  ├─ Environment                         # Earth's sunlit edge against a sparse starfield.
 │  ├─ Title                               # “Beyond Earth.”
-│  ├─ Subtitle                            # A journey through our cosmic neighbourhood.
-│  ├─ Environment                         # Immersive full-screen 3D starfield.
-│  └─ Begin Exploration                   # Initiate cinematic space travel.
-├─ Solar System
-│  ├─ Sun                                 # The gravitational centre of our Solar System.
-│  ├─ Mercury                             # The smallest planet.
-│  ├─ Venus                               # A world of extreme temperatures.
-│  ├─ Earth                               # Our living planet.
-│  ├─ Mars                                # The mysterious red planet.
-│  ├─ Jupiter                             # The largest planetary giant.
-│  ├─ Saturn                              # The spectacular ringed planet.
-│  ├─ Uranus                              # The sideways ice giant.
-│  └─ Neptune                             # The distant and turbulent blue world.
-├─ Planetary Exploration
-│  ├─ Planet Selection                    # Tap a planet or select through navigation.
-│  ├─ Camera Transition                   # Cinematic movement towards the selected planet.
-│  ├─ Planet Rotation                     # Swipe to examine planetary surfaces.
-│  ├─ Information Panel                   # Expandable bottom sheet with planetary facts.
-│  ├─ Size Comparison                     # Responsive relative planetary diameters.
-│  └─ Orbital Visualisation               # Illustrative planetary orbital movement.
-├─ Mobile-First Interface
-│  ├─ Viewport                            # Full-screen portrait-oriented experience.
-│  ├─ Navigation                          # Horizontally scrollable planetary selector.
-│  ├─ Information                         # Expandable bottom sheets.
-│  ├─ Controls                            # Compact and thumb-accessible floating controls.
-│  ├─ Touch Gestures                      # Tap, swipe, drag and pinch-to-zoom.
-│  ├─ Safe Areas                          # Accommodate notches and system navigation areas.
-│  ├─ Touch Targets                       # Minimum 44 × 44 CSS pixels for primary controls.
-│  ├─ Landscape Support                   # Adapt interface to horizontal orientation.
-│  └─ Desktop Adaptation                  # Expanded panels and mouse-based interactions.
-├─ Interactive Controls
-│  ├─ Orbit Controls                      # Rotate, pan and zoom the environment.
-│  ├─ Time Control                        # Pause or adjust simulated orbital speed.
-│  ├─ Planet Navigation                   # Navigate directly between celestial bodies.
-│  ├─ Information Toggle                 # Show or hide planetary information.
-│  └─ Reset View                          # Restore the Solar System overview.
+│  ├─ Subtitle                            # “A journey through our cosmic neighbourhood.”
+│  ├─ Start the Journey                   # Begin the guided journey from the Sun.
+│  └─ Explore the Map                     # Enter free exploration directly.
+├─ Guided Journey
+│  ├─ Sun                                 # Gravity holds the Solar System together.
+│  ├─ Mercury                             # A rocky surface marked by impact craters.
+│  ├─ Venus                               # Extreme heat sustained by a dense atmosphere.
+│  ├─ Earth                               # Oceans define our living world.
+│  ├─ Mars                                # Vast canyons reveal a dramatic geological history.
+│  ├─ Jupiter                             # Enormous storms shape a turbulent gas giant.
+│  ├─ Saturn                              # Spectacular rings composed primarily of ice particles.
+│  ├─ Uranus                              # An extraordinary axial tilt.
+│  └─ Neptune                             # Powerful winds on a distant ice giant.
+├─ World Presentation
+│  ├─ World Visual                        # Large and distinctive celestial body illustration.
+│  ├─ World Name                          # Prominent editorial heading.
+│  ├─ Main Takeaway                       # One memorable characteristic per world.
+│  ├─ Essential Facts                     # Two or three verified and sourced facts.
+│  ├─ Stellar Facts                       # Relevant Sun characteristics instead of planetary fields.
+│  ├─ Earth for Scale                     # Prominent comparison alongside essential facts.
+│  └─ More About This World               # Optional expanded educational content.
+├─ Journey Navigation
+│  ├─ Previous                            # Return to the preceding world.
+│  ├─ Next                                # Continue to the following world.
+│  ├─ Finish Journey                      # Complete the guided journey from Neptune.
+│  ├─ Progress Indicator                  # Communicate position within the nine-stop journey.
+│  ├─ Back to Map                         # Return to the overview while preserving journey progress.
+│  └─ Advancement                         # Progress only through explicit user interaction.
+├─ Free Exploration
+│  ├─ Orbit Map                           # Illustrate the orbital order of the eight planets from the Sun.
+│  ├─ World Selection                     # Select celestial bodies directly on the map.
+│  ├─ World Directory                     # Equivalent labelled and keyboard-accessible navigation.
+│  ├─ Scale Disclaimer                    # Illustrative — sizes, distances and orbital speeds are not to scale.
+│  ├─ Position Disclaimer                 # Planetary locations do not represent real-time positions.
+│  ├─ Orbital Motion                      # User-activated illustrative planetary movement.
+│  ├─ Close-up Transition                 # Lightweight native transition into the selected world.
+│  ├─ Back to Map                         # Restore the overview from any world.
+│  └─ Journey Action                      # Display one contextual action based on journey status.
+├─ Map Journey Actions
+│  ├─ Not Started                         # Show Start the Journey.
+│  ├─ Suspended                           # Show Resume Journey.
+│  └─ Completed                           # Show Replay Journey.
+├─ Journey State
+│  ├─ Not Started                         # No guided journey has been initiated.
+│  ├─ Active                              # Visitor is progressing through the guided journey.
+│  ├─ Suspended                           # Preserve the current stop while exploring the map.
+│  ├─ Completed                           # Visitor has explicitly selected Finish Journey.
+│  ├─ Guided Progress                     # Track the current guided journey position independently.
+│  ├─ Exploration State                   # Track selected worlds without altering guided progress.
+│  ├─ Journey Resumption                  # Restore the exact suspended journey position.
+│  ├─ Journey Replay                      # Reset guided progress and restart from the Sun.
+│  └─ State Persistence                   # Temporary in-memory state without browser storage.
+├─ Orbital Motion
+│  ├─ Implementation                      # Required interactive feature of the first build.
+│  ├─ Initial State                       # Map remains paused on every entry.
+│  ├─ Play                                # Explicitly activate illustrative orbital movement.
+│  ├─ Pause                               # Stop movement at the current orbital positions.
+│  ├─ Speed Control                       # Adjust the speed of orbital movement.
+│  ├─ Map Exit                            # Stop the animation loop when leaving the map.
+│  ├─ Map Return                          # Restore orbital positions in a paused state.
+│  ├─ Page Visibility                     # Suspend the animation loop when the page is hidden.
+│  ├─ Reduced Motion                      # Never initiate orbital movement automatically.
+│  └─ Rendering                           # Render on demand while paused and continuously while playing.
+├─ Signature Interaction                  # Earth for Scale.
+│  ├─ Placement                           # Always visible alongside essential facts.
+│  ├─ Reference                           # Earth establishes one Earth diameter.
+│  ├─ Comparison                          # Compare each non-Earth body against Earth.
+│  ├─ Diameter Convention                 # Consistent documented mean diameter measurements.
+│  ├─ Visual Ratio                        # Preserve true relative diameters within each comparison.
+│  ├─ Numeric Ratio                       # Display rounded values in Earth diameters.
+│  ├─ Responsive Scaling                  # Resize both discs proportionally on narrow screens.
+│  ├─ Magnified Inset                     # Clearly labelled enlargement only when necessary.
+│  ├─ Text Explanation                    # Communicate comparisons independently of visual perception.
+│  └─ Scale Separation                    # Keep diameter comparisons distinct from the orbit map.
 ├─ Closing Experience
-│  ├─ Camera Perspective                  # Gradually zoom out from the Solar System.
-│  └─ Message                             # “The universe is vast. Stay curious.”
-├─ Ambient Experience
-│  ├─ Starfield                           # Procedurally generated cosmic background.
-│  ├─ Atmospheric Effects                 # Planetary glow and atmospheric scattering.
-│  ├─ Lighting                            # Simulated sunlight and planetary shadows.
-│  ├─ Motion                              # Continuous planetary rotation and orbital movement.
-│  └─ Background Audio                    # Optional atmospheric space soundscape.
-├─ Technology
-│  ├─ HTML                                # Semantic educational content.
-│  ├─ CSS                                 # Mobile-first styling and responsive layouts.
-│  ├─ Vanilla JavaScript                  # Experience orchestration and simulation logic.
-│  ├─ GSAP                                # Cinematic camera and interface transitions.
-│  ├─ Three.js                            # Interactive planetary environments.
-│  ├─ OrbitControls                       # Touch and pointer-based camera navigation.
-│  ├─ WebGL                               # GPU-accelerated 3D rendering.
-│  ├─ GLSL                                # Atmospheric shaders and cosmic effects.
-│  ├─ Pointer Events                      # Unified touch and mouse interactions.
-│  ├─ Resize Observer                     # Responsive canvas and interface sizing.
-│  └─ Web Audio API                       # Optional ambient audio management.
-├─ Asset Compilation
-│  ├─ Planetary Textures                  # Accurate and appropriately licensed surface imagery.
-│  ├─ Astronomical Data                   # Verified planetary characteristics.
-│  ├─ Geometry                            # Procedurally generated celestial objects.
-│  └─ Audio                               # Original or appropriately licensed soundscape.
-├─ Mobile Performance
-│  ├─ Adaptive Rendering                  # Adjust graphics quality to device capabilities.
-│  ├─ Pixel Ratio                         # Cap rendering resolution to reduce GPU workload.
-│  ├─ Texture Optimisation                # Compressed and appropriately sized textures.
-│  ├─ Geometry Optimisation               # Lightweight planetary meshes.
-│  ├─ Particle Budget                     # Limit decorative particles on weaker devices.
-│  ├─ Shader Complexity                   # Simplify expensive atmospheric effects.
-│  ├─ Render Lifecycle                    # Pause rendering when the page is inactive.
-│  └─ Resource Management                 # Dispose of unused graphics and animations.
+│  ├─ Perspective                         # Return visually to the complete Solar System.
+│  ├─ Message                             # “The universe is vast. Stay curious.”
+│  ├─ Return to Map                       # Continue through free exploration.
+│  └─ Replay Journey                      # Restart the guided journey from the Sun.
+├─ Mobile-First Interface
+│  ├─ Portrait Layout                     # World visual followed by takeaway, facts and comparison.
+│  ├─ Landscape Layout                    # World visual alongside a readable information panel.
+│  ├─ Desktop Adaptation                  # Expand the composition without changing its hierarchy.
+│  ├─ Navigation                          # Thumb-friendly and consistently positioned controls.
+│  ├─ Touch Targets                       # Minimum 44 × 44 CSS pixels for primary controls.
+│  ├─ Safe Areas                          # Accommodate device notches and system navigation.
+│  ├─ Content Overflow                    # Natural scrolling without clipping essential information.
+│  └─ Interaction                         # Direct selection without requiring complex gestures.
 ├─ Accessibility
-│  ├─ Readability                         # Comfortable typography and sufficient contrast.
-│  ├─ Touch Alternatives                  # Provide controls alongside gesture interactions.
-│  ├─ Keyboard Navigation                 # Accessible controls and visible focus indicators.
-│  ├─ Reduced Motion                      # Simplified transitions and optional orbital motion.
-│  ├─ Semantic Content                    # Planetary information independent of the 3D canvas.
-│  └─ WebGL Fallback                      # Complete interactive 2D planetary presentation.
+│  ├─ Semantic HTML                       # Accessible story content, facts and navigation.
+│  ├─ Keyboard Navigation                 # Logical navigation through every interactive element.
+│  ├─ Focus Management                    # Predictable focus transitions between views.
+│  ├─ Focus Restoration                   # Restore relevant focus when returning to the map.
+│  ├─ Focus Indicators                    # Clearly visible keyboard focus.
+│  ├─ Contrast                            # Legible text and controls against planetary artwork.
+│  ├─ Accessible Labels                   # Descriptive names for controls and visualisations.
+│  ├─ Reduced Motion                      # Immediate view changes instead of cinematic transitions.
+│  └─ Graphics Independence               # Preserve educational content independently of SVG artwork.
+├─ Technology
+│  ├─ HTML                                # Semantic presentation structure and educational content.
+│  ├─ CSS                                 # Mobile-first layouts, visual identity and native transitions.
+│  ├─ Vanilla JavaScript                  # Navigation, state and experience orchestration.
+│  ├─ SVG                                 # Planetary illustrations, orbit maps and diameter comparisons.
+│  ├─ requestAnimationFrame               # Required user-activated orbital animation.
+│  ├─ cancelAnimationFrame                # Stop inactive orbital animation loops.
+│  ├─ Page Visibility API                 # Suspend animation when the document is hidden.
+│  └─ Media Queries                       # Responsive layouts and reduced-motion preferences.
+├─ Asset Compilation
+│  ├─ Planetary Artwork                   # Original procedural SVG illustrations.
+│  ├─ Artwork Disclosure                  # Identify illustrations as artistic representations.
+│  ├─ Astronomical Data                   # Verified facts and consistent diameter measurements.
+│  ├─ Source References                   # Retain accessible references within the presentation.
+│  ├─ Credits                             # Preserve applicable artwork and data attribution.
+│  └─ Optimisation                        # Lightweight and embedded visual resources.
+├─ Performance
+│  ├─ Rendering Strategy                  # Render static and paused scenes on demand.
+│  ├─ Animation Lifecycle                 # Run orbital animation only on the visible and active map.
+│  ├─ Animation Timing                    # Use elapsed time for consistent orbital movement.
+│  ├─ SVG Optimisation                    # Avoid excessive geometry and expensive visual filters.
+│  ├─ State Management                    # Update only affected presentation elements.
+│  └─ Dependency Budget                   # No third-party runtime dependencies.
+├─ Scope Exclusions
+│  ├─ Three.js                            # Excluded from the first implementation.
+│  ├─ WebGL                               # Excluded from the first implementation.
+│  ├─ GSAP                                # Excluded from the first implementation.
+│  ├─ Animation Libraries                 # Use native browser capabilities instead.
+│  ├─ Audio                               # No background music or sound effects.
+│  ├─ Real-time Astronomy                 # No live planetary positions or ephemeris calculations.
+│  └─ Persistent Storage                  # No saved journey progress across page reloads.
 └─ Implementation
    ├─ Output                              # drafts/ip01.html.
    ├─ Architecture                        # Internally modular and framework-free.
    ├─ Design Priority                     # Mobile first with progressive desktop enhancement.
-   ├─ Dependencies                        # Embedded and version-pinned libraries.
-   ├─ Assets                              # Optimised and embedded resources.
-   ├─ Offline Support                     # Independent browser-based experience.
-   └─ Deployment                          # Compatible with GitHub Pages.
+   ├─ Implementation Priority             # Complete and polished 2D educational experience.
+   ├─ Dependencies                        # None.
+   ├─ Assets                              # Optimised and embedded within the HTML.
+   ├─ External Resources                  # No CDN or runtime network requests.
+   ├─ Offline Support                     # Complete experience without internet access.
+   ├─ Direct Preview                      # Open directly in a browser without a server.
+   ├─ Deployment                          # Compatible with GitHub Pages.
+   └─ Publishing                          # Leave index.html untouched until explicitly instructed.

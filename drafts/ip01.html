@@ -1,15 +1,259 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Beyond Earth</title><style>
-*{box-sizing:border-box} :root{color-scheme:dark;--ink:#edf4ff;--muted:#a8b9d3;--line:#ffffff20}body{margin:0;background:#070b17;color:var(--ink);font:16px system-ui,sans-serif}button,input{font:inherit}button{color:inherit;background:#17243a;border:1px solid var(--line);border-radius:14px;min-height:44px;padding:10px 15px;cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #9bd5ff;outline-offset:3px}button[aria-pressed=true]{background:#315482;border-color:#8fc7ff}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;z-index:2;top:0;left:0;right:0;padding:calc(18px + env(safe-area-inset-top)) 20px 12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}header button{pointer-events:auto}.eyebrow{font-size:11px;letter-spacing:.22em;color:#a7c9ff;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(48px,12vw,110px);line-height:.95;letter-spacing:-.065em}h2{font-size:32px;letter-spacing:-.04em}p{line-height:1.55;color:var(--muted)}#cover{position:fixed;inset:0;z-index:5;display:grid;align-content:end;padding:30px 24px calc(38px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#050814 10%,#050814c9 36%,transparent 85%);transition:opacity .55s}#cover[hidden]{display:none}#cover p{max-width:420px;margin:18px 0 24px}#enter{background:#d9eaff;color:#101d34;font-weight:700;max-width:340px}#app{min-height:100dvh;display:flex;flex-direction:column}#stage{position:relative;height:48dvh;min-height:270px;flex:1;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#172c4b,#070b17 70%)}#hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;pointer-events:none;color:#c0cce0}#panel{background:#111a2c;border:1px solid var(--line);border-radius:25px 25px 0 0;padding:18px 18px calc(14px + env(safe-area-inset-bottom));z-index:2}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.stats div{border-top:1px solid var(--line);padding-top:9px}.stats small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.stats strong{display:block;margin-top:4px;font-size:17px}#nav{display:flex;overflow-x:auto;gap:8px;padding:12px 0;scrollbar-width:thin}#nav button{flex:0 0 70px;padding:8px 4px;font-size:11px;display:grid;justify-items:center;gap:5px}.dot{width:24px;height:24px;border-radius:50%;box-shadow:inset -5px -4px 8px #0008}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.controls label{display:flex;align-items:center;gap:8px;flex:1;min-width:130px;font-size:12px}.controls input{width:100%;min-width:60px;accent-color:#a7c9ff}details{margin:12px 0;color:var(--muted);font-size:14px}summary{cursor:pointer;padding:10px 0;color:var(--ink)}#note{font-size:11px;margin-top:10px}#compare{display:flex;align-items:end;gap:12px;overflow:auto;padding:12px 0}#compare div{flex:none;text-align:center;font-size:10px}#compare i{display:block;border-radius:50%;margin:0 auto 6px} @media(min-width:800px){#app{display:grid;grid-template-columns:1fr 390px;height:100dvh}#stage{height:100%;min-width:0}#panel{border-radius:0;overflow:auto;padding:80px 24px 24px}header{right:390px}#cover{padding:8vw}#cover p{font-size:20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head><body><main id="app"><section id="stage" aria-label="Illustrative Solar System visualisation"><canvas id="sky" aria-hidden="true"></canvas><header><div><div class="eyebrow">Beyond Earth / 01</div><strong>Solar System</strong></div><button id="home" type="button">Overview</button></header><div id="hint">Drag to rotate · Pinch to zoom</div></section><section id="panel" aria-label="Planet explorer"><div class="heading"><div><div class="eyebrow" id="ordinal">Our neighbourhood</div><h2 id="name">Solar System</h2></div><button id="info" aria-expanded="true" aria-controls="facts">Details</button></div><div id="facts"><p id="desc">Eight planets orbit our Sun. Select a world to explore its surface and characteristics.</p><div class="stats"><div><small>Diameter</small><strong id="diam">—</strong></div><div><small>Orbital period</small><strong id="period">—</strong></div></div></div><nav id="nav" aria-label="Select celestial body"></nav><div class="controls"><button id="pause" aria-pressed="false">Pause</button><label>Speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1"></label><button id="reset">Reset view</button></div><details><summary>Compare planetary sizes</summary><div id="compare"></div><p>Diameters shown proportionally to Jupiter; the smallest circles have a minimum visible size.</p></details><p id="note">Illustrative simulation · Orbital distances and speeds are not to scale. Surface art is procedural, not photography. Facts are rounded.</p></section></main><section id="cover" aria-label="Opening experience"><div class="eyebrow">An interactive cosmic journey</div><h1>Beyond<br>Earth.</h1><p>Eight worlds. One extraordinary neighbourhood. Explore the planets that orbit our Sun.</p><button id="enter">Begin exploration →</button></section><script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A guided field trip through the Solar System, from the Sun to Neptune.">
+<title>Beyond Earth — A Field Guide to Our Solar System</title>
+<style>
+:root{color-scheme:dark;--bg:#090b11;--ink:#f9f3e8;--muted:#babcc8;--accent:#ffd297;--line:#353742;--pad:clamp(1.15rem,5vw,4.75rem);--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--display:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+button,select{font:inherit;color:inherit} button,select,summary{cursor:pointer}
+button,select{min-height:44px;border:1px solid #666572;background:#151721;border-radius:.35rem;padding:.55rem .9rem;font-weight:600}
+button:hover:not(:disabled),select:hover{border-color:var(--accent);background:#23242e}
+button.primary{color:#22160e;background:var(--accent);border-color:var(--accent)}button.primary:hover{background:#ffe5bf}
+button:disabled{opacity:.55;cursor:default} :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+a{color:var(--accent);text-underline-offset:.18em} p,h1,h2,h3,figure,dl{margin:0}
+h1,h2{font:400 clamp(3rem,9vw,7.5rem)/.94 var(--display);letter-spacing:-.06em}
+.eyebrow{font:600 .72rem/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)} .fine{font-size:.83rem;color:var(--muted)}
+.frame{max-width:100rem;margin:auto;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.mast strong{font:600 .78rem var(--mono);letter-spacing:.15em;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.hero{display:grid;align-items:center;padding-bottom:2rem}
+.hero-copy{position:relative;z-index:1;padding-block:.6rem 1.5rem}
+.hero h1{font-size:clamp(4rem,13vw,11rem);margin:.35rem 0 1rem}.hero h1 em{color:var(--accent);font-weight:400}
+.hero-copy .muted{font-size:clamp(1rem,2.3vw,1.35rem);margin-bottom:1.45rem}
+.hero-art,.world-art{min-width:0}.hero-art svg,.world-art svg,.map-art svg{display:block;width:100%;height:auto}
+.hero-art{max-width:52rem;width:100%;justify-self:center}.hero-caption{margin-top:1rem}
+.map-view,.world-view,.final{padding-block:clamp(1.4rem,4vw,3rem)}
+.section-title{margin:.3rem 0 .75rem;font-size:clamp(3rem,7vw,5.55rem)}
+.map-layout{display:grid;gap:1.5rem;align-items:start;margin-top:1.25rem}
+.map-art{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.6rem;background:radial-gradient(ellipse at center,#211c1c,#0c101a 63%,#0b0d16)}
+.map-art .orbit{fill:none;stroke:#8e8aa3;stroke-opacity:.38;vector-effect:non-scaling-stroke}
+.planet-node{cursor:pointer}.planet-node .halo{fill:none;stroke:transparent;stroke-width:1.5;vector-effect:non-scaling-stroke}.planet-node:hover .halo,.planet-node.is-focused .halo{stroke:var(--accent)}
+.map-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.48rem;margin:.75rem 0 1.25rem}
+.pick{text-align:left;display:flex;gap:.55rem;align-items:center;padding-inline:.6rem}.swatch{flex:0 0 .68rem;width:.68rem;height:.68rem;border-radius:50%;background:var(--body-colour)}
+.map-note{margin-top:.65rem}.motion{margin-top:.85rem}.motion label{display:flex;align-items:center;gap:.55rem;font-size:.87rem}.map-side h3{font:400 1.65rem var(--display)}
+.topline{margin-bottom:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.65rem;align-items:center}
+.world-layout{display:grid;gap:clamp(1rem,3vw,2.25rem);align-items:center}
+.world-art{max-width:46rem;width:100%;justify-self:center}.world-art.is-entering{animation:approach .44s cubic-bezier(.18,.75,.27,1) both}
+@keyframes approach{from{opacity:.35;transform:translateY(.65rem) scale(.92)}to{opacity:1;transform:none}}
+.world-art figcaption{text-align:center}.world-copy h2{margin:.26rem 0 .6rem}
+.takeaway{font:400 clamp(1.5rem,3.4vw,2.25rem)/1.13 var(--display);max-width:25ch}.world-copy>.muted{margin-top:.55rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.65rem;margin:1.05rem 0}
+.facts div{border-top:1px solid var(--line);padding-top:.5rem}.facts dt{font-size:.78rem;color:var(--muted)}.facts dd{margin:0;font-weight:650}
+.compare{background:#131620;border:1px solid var(--line);border-radius:.5rem;padding:.8rem 1rem}.compare h3{font:400 1.3rem var(--display)}.compare .ratio{font-size:.91rem;margin-top:.15rem}.compare-graphic{display:block;width:100%;max-width:25rem;height:auto;margin:.15rem auto}.inset{display:flex;gap:.5rem;align-items:center;margin:.2rem 0}.inset .swatch{--body-colour:#84cde8;flex-basis:.9rem;width:.9rem;height:.9rem}
+details{margin-top:.65rem;border-top:1px solid var(--line)}summary{min-height:44px;padding:.65rem 0}details p{padding-bottom:.6rem}.world-nav{margin-top:1rem}
+.final{max-width:57rem;margin:auto;text-align:center}.final h2{font-size:clamp(3.15rem,9vw,6.9rem);margin:.35rem 0 .95rem}.final .actions{justify-content:center;margin-top:1.25rem}.final svg{display:block;width:100%;max-width:40rem;margin:auto;height:auto}
+.final:not([hidden]) #closing-art{animation:pull-back .65s ease-out both}@keyframes pull-back{from{transform:scale(1.1);opacity:.35}to{transform:none;opacity:1}}
+.footer{border-top:1px solid var(--line);padding-top:.9rem;padding-bottom:max(1.25rem,env(safe-area-inset-bottom));margin-top:.5rem}.footer details{border:0;margin:0}.footer ul{margin:.15rem 0 .7rem;padding-inline-start:1.3rem}
+.world-view:focus-visible{outline-offset:-.2rem}
+@media(min-width:48rem),(orientation:landscape) and (min-width:40rem){.hero{grid-template-columns:1fr 1.22fr;min-height:clamp(28rem,76vh,58rem)}.hero-art{grid-column:2;grid-row:1}.hero-copy{grid-column:1;grid-row:1;padding-block:2rem}.hero h1{font-size:clamp(4.25rem,10vw,11rem)}.world-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.map-layout{grid-template-columns:minmax(0,1.65fr) minmax(13rem,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="frame mast"><strong>BEYOND EARTH</strong><span class="eyebrow">Field guide / Solar System</span></header>
+<main class="frame">
+  <section id="intro" class="hero" aria-labelledby="title">
+    <figure class="hero-art" id="hero-art" aria-hidden="true"></figure>
+    <div class="hero-copy">
+      <p class="eyebrow">A field guide to our Solar System</p>
+      <h1 id="title">Beyond<br><em>Earth.</em></h1>
+      <p class="muted">A journey through our cosmic neighbourhood.</p>
+      <div class="actions" id="entry-actions" hidden><button type="button" class="primary" id="start">Start the Journey <span aria-hidden="true">→</span></button><button type="button" id="explore">Explore the Map</button></div>
+      <p class="fine hero-caption">One star · Eight planets · Nine stops</p>
+      <noscript><p class="muted">Enable JavaScript to use the interactive field guide. The reading list below is still available.</p></noscript>
+    </div>
+  </section>
+  <section id="map" class="map-view" aria-labelledby="map-title" hidden>
+    <p class="eyebrow">Free exploration / Orbit map</p>
+    <h2 id="map-title" class="section-title" tabindex="-1">Follow the orbits.</h2>
+    <p class="muted">Choose a world on the diagram or from the directory, ordered outward from the Sun.</p>
+    <div class="map-layout">
+      <div>
+        <figure class="map-art" id="map-art"></figure>
+        <p class="fine map-note" id="map-note">Illustrative — sizes, distances and orbital speeds are not to scale. Planetary locations are not real-time positions.</p>
+        <div class="actions motion"><button id="play" type="button">Play orbits</button><label for="speed">Orbit speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+      </div>
+      <nav class="map-side" aria-labelledby="directory-title"><h3 id="directory-title">World directory</h3><div class="map-selector" id="directory"></div><button type="button" class="primary" id="map-journey"></button></nav>
+    </div>
+  </section>
+  <section id="world" class="world-view" aria-labelledby="world-title" tabindex="-1" hidden>
+    <div class="topline"><button id="back" type="button"><span aria-hidden="true">←</span> Back to Map</button><p class="eyebrow" id="progress"></p></div>
+    <div class="world-layout">
+      <figure class="world-art" id="world-art"><div id="portrait" aria-hidden="true"></div><figcaption class="fine">Original SVG illustration · artistic representation</figcaption></figure>
+      <div class="world-copy">
+        <p class="eyebrow" id="world-type"></p><h2 id="world-title"></h2>
+        <p class="takeaway" id="takeaway"></p><p class="muted" id="intro-fact"></p>
+        <dl class="facts" id="facts"></dl>
+        <section class="compare" aria-labelledby="scale-title"><h3 id="scale-title">Earth for Scale</h3><p class="ratio" id="ratio"></p><div id="comparison" aria-hidden="true"></div><p class="fine inset" id="earth-inset" hidden><span class="swatch" aria-hidden="true"></span>Earth — magnified for visibility; not to scale.</p><p class="fine">Discs share a scale within each comparison only. Rings are not counted in the diameter.</p></section>
+        <details id="more"><summary>More About This World</summary><p class="muted" id="extra"></p><p class="fine"><a id="world-source" href="#sources">Explore the source</a></p></details>
+        <nav class="actions world-nav" id="tour-nav" aria-label="Guided journey"><button type="button" id="previous">Previous</button><button type="button" id="next" class="primary">Next</button></nav>
+      </div>
+    </div>
+  </section>
+  <section id="closing" class="final" aria-labelledby="closing-title" hidden>
+    <div id="closing-art" class="world-art" aria-hidden="true"></div><p class="eyebrow">Field guide / Journey complete</p>
+    <h2 id="closing-title" tabindex="-1">The universe is vast.<br>Stay curious.</h2>
+    <p class="muted">Nine stops, and still so much to discover.</p>
+    <div class="actions"><button type="button" class="primary" id="return">Return to Map</button><button type="button" id="replay">Replay Journey</button></div>
+  </section>
+</main>
+<footer class="frame footer">
+  <details id="sources"><summary>Sources &amp; illustration notes</summary>
+    <p class="fine">Planetary diameters are twice the volume-equivalent mean radii; the Sun uses its approximate photospheric diameter. Values are rounded for display. Years are given in Earth time. The diagrams and original procedural artwork are illustrative, not photographs.</p>
+    <ul class="fine"><li><a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">NASA/JPL Solar System Dynamics — Planetary Physical Parameters</a></li><li><a href="https://science.nasa.gov/solar-system/planets/">NASA Science — About the Planets and individual planet fact pages</a></li><li><a href="https://science.nasa.gov/sun/facts/">NASA Science — Our Sun: Facts</a></li></ul>
+    <p class="fine">The presentation is self-contained. Opening a source link requires internet access.</p>
+  </details>
+</footer>
+<script>
 'use strict';
-const worlds=[['Sun',1392700,'—','#ffbd57','The star at the centre of our Solar System. Its gravity holds the planets in orbit.'],['Mercury',4879,'88 days','#a5a09b','A small rocky world with a heavily cratered surface.'],['Venus',12104,'225 days','#d9b779','A thick atmosphere traps heat, making Venus the hottest planet.'],['Earth',12742,'365 days','#438bd0','Our ocean-covered home and the only world known to support life.'],['Mars',6779,'687 days','#bd6545','A rocky red world with vast canyons and towering volcanoes.'],['Jupiter',139820,'11.9 years','#d0a582','The largest planet, with swirling cloud bands and enormous storms.'],['Saturn',116460,'29.4 years','#d9c49b','A gas giant surrounded by spectacular rings of ice and rock.'],['Uranus',50724,'84 years','#8bcbd2','An ice giant that rotates on its side.'],['Neptune',49244,'165 years','#416dc8','A distant ice giant with exceptionally powerful winds.']];
-const $=id=>document.getElementById(id), c=$('sky'),ctx=c.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let selected=-1,paused=reduced,angle=0,tilt=.55,zoom=1,t=0,last=0,w=1,h=1,frame=0,transition=1,prev=-1;const stars=Array.from({length:240},(_,i)=>[Math.sin(i*127.1)*43758.5453%1,Math.sin(i*311.7)*12741.31%1,i%7===0?1.4:.6]).map(a=>[Math.abs(a[0]),Math.abs(a[1]),a[2]]);
-function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=Math.round(w*d);c.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw()}
-function sphere(x,y,r,i){const a=worlds[i];if(i===6){ctx.save();ctx.translate(x,y);ctx.rotate(-.35);ctx.strokeStyle='#cdbb96aa';ctx.lineWidth=r*.28;ctx.beginPath();ctx.ellipse(0,0,r*1.8,r*.48,0,0,Math.PI*2);ctx.stroke();ctx.restore()}ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();ctx.fillStyle=a[3];ctx.fillRect(x-r,y-r,r*2,r*2);if(i===3){ctx.fillStyle='#7baf82';for(let j=0;j<7;j++){let q=j*2.39+angle+t*.08;let xx=x+Math.sin(q)*r*.72,yy=y+Math.cos(j*1.7)*r*.6;ctx.beginPath();for(let k=0;k<10;k++){let b=k*Math.PI/5,rr=r*(.16+.09*Math.sin(k*5+j));let px=xx+Math.cos(b)*rr,py=yy+Math.sin(b)*rr*1.6;k?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.fill()}}else if(i>=5||i===2){for(let j=0;j<15;j++){ctx.fillStyle=j%2?'#ffffff18':'#492c3020';ctx.fillRect(x-r,y-r+j*r/7,r*2,r/10)}}else{for(let j=0;j<24;j++){ctx.fillStyle='#00000015';ctx.beginPath();ctx.arc(x+Math.sin(j*7.1+angle)*r*.9,y+Math.cos(j*3.1)*r*.9,r*(.03+j%4*.02),0,7);ctx.fill()}}const g=ctx.createRadialGradient(x-r*.4,y-r*.4,r*.08,x,y,r);g.addColorStop(0,'#ffffff44');g.addColorStop(.5,'#00000000');g.addColorStop(1,i===0?'#e45a0022':'#000b24d9');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();ctx.strokeStyle=a[3]+'66';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,r+.5,0,7);ctx.stroke()}
-function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){ctx.fillStyle='#d8e8ff99';ctx.beginPath();ctx.arc(s[0]*w,s[1]*h,s[2],0,7);ctx.fill()}const cx=w/2,cy=h*.51,m=Math.min(w,h);if(selected>=0){let r=m*.25*zoom;ctx.globalAlpha=Math.max(.15,transition);sphere(cx,cy,r,selected);ctx.globalAlpha=1;return}const scale=m*.43*zoom;sphere(cx,cy,Math.max(9,m*.045*zoom),0);for(let i=1;i<9;i++){let rr=scale*(.20+i*.095),q=t/(i*.7+1)+i*2.4+angle;ctx.strokeStyle='#91b5e326';ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*tilt,0,0,7);ctx.stroke();let x=cx+Math.cos(q)*rr,y=cy+Math.sin(q)*rr*tilt,r=Math.max(4,m*[0,.012,.018,.019,.014,.035,.03,.023,.022][i]*zoom);sphere(x,y,r,i)}}
-function loop(now){let dt=Math.min((now-last)/1000||0,.05);last=now;if(!paused)t+=dt*Number($('speed').value)*.4;transition=Math.min(1,transition+dt*3);draw();frame=requestAnimationFrame(loop)}
-function choose(i){prev=selected;selected=i;zoom=1;transition=reduced?1:0;const a=worlds[i];$('name').textContent=a?a[0]:'Solar System';$('ordinal').textContent=i===0?'Our star':i>0?String(i).padStart(2,'0')+' / Planet':'Our neighbourhood';$('desc').textContent=a?a[4]:'Eight planets orbit our Sun. Select a world to explore its surface and characteristics.';$('diam').textContent=a?a[1].toLocaleString('en')+' km':'—';$('period').textContent=a?a[2]:'—';[...$('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));draw()}
-worlds.forEach((a,i)=>{let b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');let d=document.createElement('span');d.className='dot';d.style.background=a[3];b.append(d,document.createTextNode(a[0]));b.onclick=()=>choose(i);$('nav').append(b);if(i){let item=document.createElement('div'),dot=document.createElement('i'),size=Math.max(3,a[1]/139820*70);dot.style.cssText=`width:${size}px;height:${size}px;background:${a[3]}`;item.append(dot,document.createTextNode(a[0]));$('compare').append(item)}});
-function pauseUI(){$('pause').textContent=paused?'Play':'Pause';$('pause').setAttribute('aria-pressed',String(paused))}pauseUI();$('pause').onclick=()=>{paused=!paused;pauseUI()};$('home').onclick=()=>choose(-1);$('reset').onclick=()=>{angle=0;tilt=.55;zoom=1;draw()};$('info').onclick=()=>{let hidden=$('facts').hidden=!$('facts').hidden;$('info').setAttribute('aria-expanded',String(!hidden))};$('enter').onclick=()=>{$('cover').hidden=true;$('app').inert=false;$('home').focus();choose(-1)};$('app').inert=true;
-const pointers=new Map();let distance=0;function dist(){let a=[...pointers.values()];return a.length===2?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});distance=dist()};c.onpointermove=e=>{let p=pointers.get(e.pointerId);if(!p)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){let d=dist();if(distance)zoom=Math.max(.55,Math.min(2,zoom*d/distance));distance=d}else{angle+=(e.clientX-p.x)*.012;tilt=Math.max(.2,Math.min(1,tilt+(e.clientY-p.y)*.004))}draw()};function end(e){pointers.delete(e.pointerId);distance=dist()}c.onpointerup=end;c.onpointercancel=end;c.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(2,zoom*Math.exp(-e.deltaY*.001)));draw()};new ResizeObserver(resize).observe(c);document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);if(!document.hidden){last=performance.now();frame=requestAnimationFrame(loop)}});resize();frame=requestAnimationFrame(loop);
-</script></body></html>
+// NASA Science provides the feature notes; JPL provides mean radii and years.
+const worlds = [
+  {name:'Sun',type:'Our star',radius:700000,colours:['#fff3ae','#ff9847','#9e3414'],title:'The gravity that holds it all together.',lead:'The Sun anchors our neighbourhood. Its gravity keeps the planets in orbit.',fact:['Share of system mass','About 99.8%'],extra:'In the Sun’s core, hydrogen nuclei fuse to make helium, releasing the energy that powers its light.',ref:'sun/facts/'},
+  {name:'Mercury',type:'Rocky planet',radius:2439.4,colours:['#f9dfc8','#a18e8b','#443946'],title:'A world written in craters.',lead:'Impact scars cover much of this small, rocky planet.',fact:['Orbital period','88 days'],extra:'Mercury is closest to the Sun, but Venus has the hotter surface.',ref:'mercury/facts/'},
+  {name:'Venus',type:'Rocky planet',radius:6051.8,colours:['#fff0bc','#d3a05d','#60402d'],title:'Heat that cannot escape.',lead:'A dense atmosphere traps heat, making Venus the hottest planet in the Solar System.',fact:['Orbital period','225 days'],extra:'The cloudy atmosphere is mostly carbon dioxide; its clouds contain droplets of sulfuric acid.',ref:'venus/venus-facts/'},
+  {name:'Earth',type:'Rocky planet',radius:6371,colours:['#aeeeff','#287da5','#123361'],title:'An ocean world.',lead:'Water covers most of Earth’s surface and gives our home its familiar blue appearance.',fact:['Orbital period','365.26 days'],extra:'Earth has one natural satellite, the Moon.',ref:'earth/facts/'},
+  {name:'Mars',type:'Rocky planet',radius:3389.5,colours:['#ffd29d','#bd664a','#572739'],title:'Read the canyons.',lead:'Valles Marineris stretches across Mars and reveals the scale of its geology.',fact:['Orbital period','687 days'],extra:'Mars also hosts Olympus Mons, the largest volcano in the Solar System.',ref:'mars/facts/'},
+  {name:'Jupiter',type:'Gas giant',radius:69911,colours:['#f8dfbd','#b88977','#59404d'],title:'A giant with giant storms.',lead:'Cloud bands wrap around Jupiter, the largest planet in the Solar System.',fact:['Orbital period','11.86 years'],extra:'The Great Red Spot is a long-lived storm whose size changes over time.',ref:'jupiter/jupiter-facts/'},
+  {name:'Saturn',type:'Gas giant',radius:58232,colours:['#fff1c2','#ceb28a','#725d60'],title:'Ice in orbit.',lead:'Saturn’s rings look solid from afar but consist of countless particles, mostly ice.',fact:['Orbital period','29.45 years'],extra:'The main rings are remarkably thin compared with their enormous span.',ref:'saturn/facts/'},
+  {name:'Uranus',type:'Ice giant',radius:25362,colours:['#dcfff1','#7ac3c7','#265c77'],title:'The planet on its side.',lead:'Uranus has a pronounced axial tilt: it rotates almost on its side.',fact:['Orbital period','84.02 years'],extra:'Uranus also has rings, though they are much fainter than Saturn’s.',ref:'uranus/facts/'},
+  {name:'Neptune',type:'Ice giant',radius:24622,colours:['#b0d8ff','#527bb8','#1f355d'],title:'Winds at the edge.',lead:'Powerful winds sweep the atmosphere of the outermost planet.',fact:['Orbital period','164.79 years'],extra:'Triton, Neptune’s largest moon, travels around the planet in the opposite direction to its rotation.',ref:'neptune/neptune-facts/'}
+];
+const $ = id => document.getElementById(id);
+const earth = 3;
+const modes = ['intro','map','world','closing'];
+const state = {view:'intro', phase:'notStarted', stop:0, world:null, mapFocus:null, playing:false, speed:1, raf:null, previousTime:null};
+const number = new Intl.NumberFormat('en',{maximumFractionDigits:0});
+const ratios = new Intl.NumberFormat('en',{maximumFractionDigits:2});
+const angles = [0,2.9,5.3,.68,3.85,2.28,5.8,4.46,1.04];
+const radii = [0,45,68,92,118,148,181,214,246];
+const dotSizes = [15,4.7,6,6.8,5.7,10.7,9,7.5,7.5];
+
+// Original procedural art: deterministic stars, clipped surface forms and shaded discs.
+function random(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
+function stars(w,h,seed,count){const rand=random(seed);return Array.from({length:count},()=>`<circle cx="${(w*rand()).toFixed(1)}" cy="${(h*rand()).toFixed(1)}" r="${(.35+1.07*rand()).toFixed(2)}" opacity="${(.15+.62*rand()).toFixed(2)}"/>`).join('');}
+function bands(colours,count,seed){const rand=random(seed);return Array.from({length:count},(_,i)=>{const y=28+i*255/count;return `<path d="M22 ${y} Q85 ${y+18*rand()} 150 ${y+7} T298 ${y+3} L298 ${y+13} Q221 ${y+18} 150 ${y+14} T22 ${y+10}Z" fill="${colours[i%colours.length]}" opacity="${(.12+.34*rand()).toFixed(2)}"/>`;}).join('');}
+function marks(index){
+  const rand=random(10+index);
+  if(index===0) return Array.from({length:70},()=>`<ellipse cx="${300*rand()}" cy="${300*rand()}" rx="${3+12*rand()}" ry="${1+4*rand()}" fill="${rand()<.5?'#fff4b3':'#b5381d'}" opacity=".29"/>`).join('');
+  if(index===1) return Array.from({length:32},()=>{const x=32+236*rand(),y=30+246*rand(),r=2+15*rand();return `<circle cx="${x}" cy="${y}" r="${r}" fill="#665662" fill-opacity=".52" stroke="#edc9b4" stroke-opacity=".65" stroke-width="1.4"/>`;}).join('');
+  if(index===3) return '<g fill="#61947f" stroke="#bbbd8a" stroke-width="2"><path d="M42 76l27-19 34 2 16 15 27 3 8 20-20 10-16 21-21 4-3 14-21-12-8-21-21-9zM113 139l28-2 18 15 11 28-17 29-10 24-15 11-7-27 4-21-14-21zM169 78l22-19 28 4 38-10 27 21-16 19-24 8-22 17-18-3-5-14-20 2zM186 114l19 6 14 21-14 29-11 10-8-19-11-14zM223 201l28-14 18 14-4 14-38 7z"/><path d="M24 232q104 48 252 3l-21 45H50z" fill="#deede8"/></g><g fill="none" stroke="#e9ffff" stroke-linecap="round" opacity=".48"><path d="M41 91q70-32 139-12m-94 30q49-16 91-9m-107 76q45-22 101-10m-81 50q59 31 152 1m-18-85q30 3 59 22" stroke-width="5"/><path d="M60 65q67-36 136-11m-70 177q65 16 110 3m-38-127q54 4 84 24" stroke-width="2.5"/></g>';
+  if(index===4) return '<path d="M24 133q40-35 90-14t95-25l65 14-8 66-58-6-43 25-52-16-69 20z" fill="#7a4546" opacity=".64"/><path d="M75 164l29-11 31 8 20-10 50 7-43 8-26 7-24-8z" fill="#502b36"/><path d="M93 45q64-26 120 0l-22 10-54-2z" fill="#fedab5" opacity=".78"/>';
+  if(index===5) return bands(['#ffe9c7','#a24d43','#633e43','#e5b68e'],24,15)+'<ellipse cx="184" cy="168" rx="29" ry="12" fill="#b35946" stroke="#f0c79e" stroke-width="2"/><ellipse cx="188" cy="168" rx="17" ry="5" fill="none" stroke="#f3b891" opacity=".7"/>';
+  if(index===2) return '<g transform="rotate(-16 150 150)">'+bands(['#fff2bd','#ffd096','#89503a'],22,12)+'</g>';
+  return bands(index===6?['#fff0be','#806053','#e7bf93']:['#cdf4ff','#527699','#acd3e1'],index===6?20:12,16+index)+(index===8?'<path d="M81 139q29-13 54-4m67 50q24-8 45 0" fill="none" stroke="#cce5ff" opacity=".58" stroke-width="4" stroke-linecap="round"/>':'');
+}
+function portrait(index,id,cover=false){
+  const [light,mid,deep]=worlds[index].colours;
+  const rings=index===6||index===7;
+  const tilt=index===7?-66:-18;
+  const ringLayers=index===6?'<ellipse cx="150" cy="150" rx="182" ry="41" stroke="#b5a183" stroke-width="28" opacity=".33"/><ellipse cx="150" cy="150" rx="191" ry="44" stroke="#eed0a1" stroke-width="8" opacity=".65"/><ellipse cx="150" cy="150" rx="173" ry="39" stroke="#f6dfbc" stroke-width="9" opacity=".58"/><ellipse cx="150" cy="150" rx="160" ry="37" stroke="#c6a888" stroke-width="3" opacity=".6"/>':'<ellipse cx="150" cy="150" rx="163" ry="35" stroke="#a7d8de" stroke-width="2" opacity=".54"/><ellipse cx="150" cy="150" rx="174" ry="38" stroke="#82b6c3" stroke-width="1" opacity=".48"/>';
+  const ringMarkup=`<g transform="rotate(${tilt} 150 150)" fill="none">${ringLayers}</g>`;
+  return `<svg viewBox="0 0 620 ${cover?530:455}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><clipPath id="${id}-disc"><circle cx="150" cy="150" r="118"/></clipPath><clipPath id="${id}-front"><path d="M-85 150H385V385H-85Z" transform="rotate(${tilt} 150 150)"/></clipPath>
+  <radialGradient id="${id}-body" cx="29%" cy="26%" r="76%"><stop stop-color="${light}"/><stop offset=".48" stop-color="${mid}"/><stop offset="1" stop-color="${deep}"/></radialGradient>
+  <radialGradient id="${id}-shade" cx="32%" cy="30%" r="72%"><stop offset="${cover?'.12':'.34'}" stop-color="#07101b" stop-opacity="0"/><stop offset=".69" stop-color="#090b15" stop-opacity="${cover?'.65':'.24'}"/><stop offset="1" stop-color="#080a12" stop-opacity="${index===0?'.35':'.91'}"/></radialGradient>
+  <radialGradient id="${id}-space"><stop offset=".44" stop-color="${mid}" stop-opacity="${cover?'.26':'.18'}"/><stop offset="1" stop-color="${mid}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}-rim" x2=".83" y2=".93"><stop stop-color="${light}"/><stop offset=".45" stop-color="${mid}" stop-opacity=".44"/><stop offset=".83" stop-color="${mid}" stop-opacity="0"/></linearGradient></defs>
+  <ellipse cx="310" cy="${cover?265:220}" rx="300" ry="${cover?260:212}" fill="url(#${id}-space)"/><g fill="#f6e8de">${stars(620,cover?530:455,79+index,cover?120:73)}</g>
+  <g transform="translate(${cover?32:111} ${cover?-10:23}) scale(${cover?1.85:1.32})">
+  ${rings?ringMarkup:''}<circle cx="150" cy="150" r="${index===0?130:123}" fill="none" stroke="${mid}" stroke-opacity="${index===0?.25:.15}" stroke-width="2"/>
+  <circle cx="150" cy="150" r="118" fill="url(#${id}-body)"/><g clip-path="url(#${id}-disc)">${marks(index)}</g><circle cx="150" cy="150" r="118" fill="url(#${id}-shade)"/><circle cx="150" cy="150" r="118" fill="none" stroke="url(#${id}-rim)" stroke-width="${cover?2.7:1.6}"/>
+  ${rings?`<g clip-path="url(#${id}-front)">${ringMarkup}</g>`:''}</g></svg>`;
+}
+
+// The diagram uses schematic radii and playback speeds, never an ephemeris.
+function diagram(interactive){
+  const points=worlds.map((w,i)=>{const [x,y]=position(i);const d=dotSizes[i];return `<g ${interactive?`class="planet-node" data-body="${i}"`:''} transform="translate(${x} ${y})"><circle r="${d+6}" class="halo" fill="none"/>${interactive?`<circle r="${i?17:20}" fill="transparent"/>`:''}<circle r="${d}" fill="${w.colours[1]}" stroke="${w.colours[0]}" stroke-width=".8"/>${i===6?'<ellipse rx="15" ry="3" transform="rotate(-20)" fill="none" stroke="#ead4a8"/>':''}</g>`;}).join('');
+  return `<svg viewBox="0 0 540 400" xmlns="http://www.w3.org/2000/svg" ${interactive?'aria-hidden="true" focusable="false"':'aria-hidden="true"'}><g fill="#f3e4df">${stars(540,400,198,83)}</g>${radii.slice(1).map(r=>`<ellipse class="orbit" cx="270" cy="197" rx="${r}" ry="${r*.705}" fill="none" stroke="#666272" stroke-opacity=".58"/>`).join('')}${points}</svg>`;
+}
+function position(i){return [270+radii[i]*Math.cos(angles[i]),197+radii[i]*.705*Math.sin(angles[i])];}
+let nodes=[];
+function drawOrbits(){nodes.forEach((node,i)=>{const [x,y]=position(i);node.setAttribute('transform',`translate(${x} ${y})`);});}
+function stopFrames(){if(state.raf!==null)cancelAnimationFrame(state.raf);state.raf=null;state.previousTime=null;}
+function schedule(){if(state.raf===null&&state.view==='map'&&state.playing&&!document.hidden)state.raf=requestAnimationFrame(tick);}
+function tick(now){
+  state.raf=null;
+  if(state.view!=='map'||!state.playing||document.hidden){state.previousTime=null;return;}
+  const dt=state.previousTime===null?0:Math.min((now-state.previousTime)/1000,.08);
+  state.previousTime=now;
+  for(let i=1;i<angles.length;i++)angles[i]=(angles[i]+dt*state.speed*(.59/(i*.4+.65)))%(2*Math.PI);
+  drawOrbits();schedule();
+}
+function setPlaying(value){state.playing=value;$('play').textContent=value?'Pause orbits':'Play orbits';if(value)schedule();else stopFrames();}
+
+// Guided progress is independent of map selections and lasts only for this page session.
+function activate(view,target){
+  state.view=view;
+  modes.forEach(id=>{$(id).hidden=id!==view;});
+  if(target){target.focus({preventScroll:true});window.scrollTo(0,0);if(target.id.startsWith('pick-'))target.scrollIntoView({block:'nearest'});}
+}
+function mapAction(){return state.phase==='suspended'?'Resume Journey':state.phase==='completed'?'Replay Journey':'Start the Journey';}
+function showMap(restore=false){
+  if(state.phase==='active')state.phase='suspended';
+  setPlaying(false);drawOrbits();$('map-journey').textContent=mapAction();
+  activate('map',restore&&state.mapFocus?state.mapFocus:$('map-title'));
+}
+function startTour(){state.phase='active';state.stop=0;state.mapFocus=null;showWorld(0,true);}
+function showWorld(index,guided){
+  setPlaying(false);state.world=index;
+  const w=worlds[index];
+  $('world-type').textContent=index===0?w.type:`Planet ${String(index).padStart(2,'0')} / ${w.type}`;
+  $('progress').textContent=guided?`Guided journey / Stop ${index+1} of ${worlds.length}`:'Free exploration / World profile';
+  $('world-title').textContent=w.name;$('takeaway').textContent=w.title;$('intro-fact').textContent=w.lead;$('extra').textContent=w.extra;
+  $('world-source').href=`https://science.nasa.gov/${w.ref}`;$('world-source').textContent=`NASA Science — ${w.name} facts`;$('more').open=false;
+  $('facts').replaceChildren(...[[index===0?'Approximate diameter':'Mean diameter',`${number.format(w.radius*2)} km`],w.fact].map(([label,value])=>{
+    const group=document.createElement('div'),term=document.createElement('dt'),desc=document.createElement('dd');term.textContent=label;desc.textContent=value;group.append(term,desc);return group;
+  }));
+  renderComparison(index);
+  $('portrait').innerHTML=portrait(index,'current');
+  $('world-art').classList.remove('is-entering');
+  $('tour-nav').hidden=!guided;$('previous').disabled=index===0;$('next').textContent=index===worlds.length-1?'Finish Journey':'Next →';
+  activate('world',$('world'));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){void $('world-art').offsetWidth;$('world-art').classList.add('is-entering');}
+}
+function renderComparison(index){
+  const w=worlds[index],ref=worlds[earth],scale=27/Math.max(w.radius,ref.radius),a=w.radius*scale,b=ref.radius*scale;
+  const ratio=index===0?number.format(w.radius/ref.radius):ratios.format(w.radius/ref.radius);
+  $('ratio').textContent=index===earth?'Earth is the reference: 1 Earth diameter.':`${w.name} measures about ${ratio} Earth diameters across.`;
+  const disc=(x,r,colour,label)=>`<circle cx="${x}" cy="${61-r}" r="${r}" fill="${colour}"/><text x="${x}" y="79" text-anchor="middle" fill="#f9f3e8" font-family="system-ui,sans-serif" font-size="12">${label}</text>`;
+  $('comparison').innerHTML=`<svg class="compare-graphic" viewBox="0 0 280 84" xmlns="http://www.w3.org/2000/svg"><path d="M34 62H246" stroke="#595c6b" stroke-dasharray="2 4"/>${index===earth?disc(140,b,'#84cde8','Earth'):disc(80,a,w.colours[1],w.name)+disc(200,b,'#84cde8','Earth')}</svg>`;
+  $('earth-inset').hidden=index!==0;
+}
+function openFromMap(index,source){state.mapFocus=source;showWorld(index,false);}
+function finish(){state.phase='completed';$('closing-art').innerHTML=diagram(false);activate('closing',$('closing-title'));}
+
+// Install controls once. Moving SVG markers and stationary native buttons share the same action.
+$('hero-art').innerHTML=portrait(earth,'cover',true);
+$('map-art').innerHTML=diagram(true);
+nodes=[...$('map-art').querySelectorAll('[data-body]')];
+worlds.forEach((w,i)=>{
+  const button=document.createElement('button');button.type='button';button.id=`pick-${i}`;button.className='pick';
+  const dot=document.createElement('span');dot.className='swatch';dot.setAttribute('aria-hidden','true');dot.style.setProperty('--body-colour',w.colours[1]);button.append(dot,w.name);
+  button.addEventListener('click',()=>openFromMap(i,button));
+  button.addEventListener('focus',()=>nodes[i].classList.add('is-focused'));
+  button.addEventListener('blur',()=>nodes[i].classList.remove('is-focused'));
+  nodes[i].addEventListener('click',()=>openFromMap(i,button));$('directory').append(button);
+});
+$('start').addEventListener('click',startTour);
+$('explore').addEventListener('click',()=>showMap());
+$('back').addEventListener('click',()=>showMap(state.phase!=='active'));
+$('return').addEventListener('click',()=>showMap());
+$('replay').addEventListener('click',startTour);
+$('map-journey').addEventListener('click',()=>{if(state.phase==='suspended'){state.phase='active';state.mapFocus=null;showWorld(state.stop,true);}else startTour();});
+$('previous').addEventListener('click',()=>{if(state.phase==='active'&&state.stop>0)showWorld(--state.stop,true);});
+$('next').addEventListener('click',()=>{if(state.phase!=='active')return;if(state.stop===worlds.length-1)finish();else showWorld(++state.stop,true);});
+$('play').addEventListener('click',()=>{if(state.view==='map')setPlaying(!state.playing);});
+$('speed').addEventListener('change',event=>{state.speed=Number(event.target.value);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFrames();else schedule();});
+window.addEventListener('pagehide',stopFrames);
+window.addEventListener('pageshow',schedule);
+$('entry-actions').hidden=false;
+</script>
+</body>
+</html>
