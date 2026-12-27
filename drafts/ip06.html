@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Malaysia Job Switch | Career OS</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142448;--grey:#e1e1da;--deep:#193c81;--edge:inset 2px 2px white,inset -2px -2px #92979f}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#138e89 radial-gradient(#096f704d 1px,transparent 1px) 0 0/6px 6px;color:var(--ink);font:16px/1.4 Verdana,Arial,sans-serif;padding:3vh 3vw}
+button,main,dialog{color:inherit;background:var(--grey);border:2px solid var(--ink);box-shadow:var(--edge);font:inherit}
+main,dialog{padding:5px;box-shadow:var(--edge),6px 6px #10244088;width:min(1100px,94vw);animation:open .2s ease-out}
+button{cursor:pointer;min-height:44px;font-weight:bold;padding:5px 12px}
+button:hover{background:#fff8d9}
+button:active,[aria-pressed=true]{box-shadow:inset 2px 2px #848794,inset -2px -2px white;background:#cbd3dd}
+button:focus-visible{outline:3px dashed #ac1847;outline-offset:2px;z-index:1}
+header,footer,.line,.nav,.pair,.filters,.badges{display:flex;align-items:center;gap:8px}
+header{background:linear-gradient(90deg,#102962,#235cab);color:white;padding:4px 6px;font:bold 17px 'Courier New',monospace}
+header button{color:var(--ink);font:bold 14px Arial;min-height:34px;min-width:36px;padding:4px 9px}
+header button:focus-visible{outline-color:#ffe764}
+.push{margin-left:auto}
+svg{display:block;shape-rendering:crispEdges}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#fff7db 33%,#a6ebe2 80%);border:2px solid;margin:14px 14px 0;padding:clamp(25px,3vw,40px) 3%}
+#scene{position:absolute;right:0;bottom:0;width:47%;height:100%;z-index:-1}
+h1{margin:0;width:60%}h1 svg{width:100%;filter:drop-shadow(0 3px #efb859)}
+.hero p{font:bold clamp(14px,1.5vw,19px) 'Courier New',monospace;margin:16px 0 0}
+section{margin:16px 15px}
+h2{font:bold 20px 'Courier New',monospace;margin:0}
+.line{margin:0 0 12px;flex-wrap:wrap}.line:after{content:'';flex:1;height:2px;background:#9fa4a7;box-shadow:0 2px white}
+.filters{order:2;flex-wrap:wrap;gap:4px}.filters button{font-size:13px;padding:4px 8px;min-height:34px;display:flex;align-items:center;gap:5px}
+.dot{background:var(--c);border:1px solid;width:11px;height:11px}
+#grid,#folders{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.month{position:relative;text-align:left;background:#fffef4;box-shadow:inset -3px -3px #d0d0c8,2px 2px #89949c;padding:13px 12px;min-height:98px;transition:transform .12s}
+.month:hover,.folder:hover{transform:translateY(-2px)}.month:active,.folder:active{transform:translate(1px,2px)}
+.month b{font:bold 21px 'Courier New',monospace;letter-spacing:-.7px}
+.month>svg{position:absolute;right:10px;top:9px;width:39px}
+.badges{gap:4px;flex-wrap:wrap;margin-top:10px}
+.tag{background:var(--c);border:1.5px solid var(--ink);padding:2px 7px;font:bold 14px Arial;display:inline-flex;align-items:center;gap:5px}
+.match{background:#fff5c1;outline:2px solid #153984;outline-offset:1px}.other{background:#e9e9e6;filter:grayscale(1)}
+#folders{grid-template-columns:repeat(5,1fr)}.folder{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 0;background:#ecece6;font:bold 16px 'Courier New',monospace}.folder svg{width:42px}
+footer{font:14px 'Courier New',monospace;box-shadow:inset 1px 1px #888,inset -1px -1px white;padding:6px 10px;margin:5px}
+footer:before{content:'';width:9px;height:9px;background:#40c58a;border:1px solid}
+dialog{padding:5px;color:var(--ink);width:min(540px,94vw);max-height:92dvh}dialog::backdrop{background:#081c41a1}
+article{padding:20px;background:#fffef4;border:2px inset;margin:6px;line-height:1.55}article h2{font-size:25px}article button{margin:3px 4px 3px 0;font-size:15px}article p{margin:10px 0}article small{display:block;margin:16px 0;color:#47566f}
+.nav{justify-content:space-between;flex-wrap:wrap;margin:6px}.nav button{font-size:14px}
+ul{padding:0;list-style:none}li{border-top:1px dashed #9696a1;padding:7px 0;font-size:15px}li b{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes open{from{transform:translateY(8px) scale(.98);opacity:.3}}
+@keyframes bob{to{transform:translateY(-2px)}}
+.month:hover>svg{animation:bob .45s steps(2) infinite alternate}
+@media(max-width:1000px){#grid{grid-template-columns:repeat(3,1fr)}.folder{flex-direction:column;gap:4px}.hero p{max-width:55%}.filters button,header button{min-height:44px}}
+@media(max-width:760px){#grid{grid-template-columns:repeat(2,1fr)}.filters{width:100%}.hero{padding:20px 12px 115px}.hero p{max-width:none;margin-top:10px}h1{width:100%}#scene{height:110px;width:100%}.hero{background:linear-gradient(#fff7db 35%,#a6ebe2)}#folders{grid-template-columns:repeat(3,1fr)}.folder{font-size:14px}footer span{display:none}}
+@media(max-width:530px){body{padding:6px}main{width:calc(100vw - 12px);padding:3px}section,.hero{margin:12px 5px}.month{padding:10px 6px;min-height:94px}.month b{font-size:17px}.month>svg{width:26px;right:5px}.tag{font-size:12px;padding:3px;gap:2px}.tag svg{width:13px}.badges{gap:2px}#grid,#folders{gap:8px}.filters button{font-size:12px;padding:3px 6px}header{font-size:15px;gap:4px}header button{padding:4px}article{padding:12px}.nav button{padding:4px 7px}.folder{font-size:13px}}
+@media(max-width:370px){.month>svg,.tag svg,header>svg{display:none}.folder{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><svg width="32" height="28" viewBox="0 0 16 14" aria-hidden="true"><path fill="#faf4dd" d="M1 0h14v11H1zM6 11h4v2h3v1H3v-1h3z"/><path fill="#112044" d="M2 1h12v8H2z"/><path fill="#59dbbb" d="M3 2h10v6H3z"/><path fill="white" d="M4 3h3v1H5v2H4z"/></svg>Career OS 2027<button id="sound" aria-pressed="false" class="push">Sound: Off</button><button id="help" aria-label="Help">?</button></header>
+<div class="hero"><svg id="scene" aria-hidden="true" viewBox="0 0 220 72" preserveAspectRatio="xMaxYMax meet"></svg><h1 id="title">2027 Malaysia Job Switch</h1><p>Apply, Interview, Negotiate, Switch or Plan?</p></div>
+<section aria-label="Year overview"><div class="line"><h2>Job Switch Calendar</h2><div class="filters" id="filters" role="group" aria-label="Highlight months by action"></div></div><div id="grid"></div></section>
+<section><div class="line"><h2>Job Switch Tips</h2></div><div id="folders"></div></section>
+<footer><div id="status" role="status">Select a month or open a tips folder.</div><span class="push">MY / 2027</span></footer>
+<noscript>Enable JavaScript to explore the calendar and tips.</noscript>
+</main>
+<dialog id="panel" aria-labelledby="heading"><header><span id="caption"></span><button id="close" class="push" aria-label="Close window">×</button></header><article id="detail"></article><div class="nav" id="nav"></div></dialog>
+<script>
+'use strict';
+const months = [
+  [
+    "Apply",
+    "Fresh budgets before CNY"
+  ],
+  [
+    "Apply & Interview",
+    "CNY and Ramadan slowdown"
+  ],
+  [
+    "Interview",
+    "Raya slowdown and recovery"
+  ],
+  [
+    "Negotiate",
+    "Post-Raya hiring opportunities"
+  ],
+  [
+    "Switch",
+    "Bonus, appraisal and Aidiladha"
+  ],
+  [
+    "Switch",
+    "Mid-year hiring opportunities"
+  ],
+  [
+    "Switch",
+    "Mid-year hiring opportunities"
+  ],
+  [
+    "Apply",
+    "Second hiring window and Merdeka"
+  ],
+  [
+    "Apply",
+    "Malaysia Day, minimal disruption"
+  ],
+  [
+    "Apply",
+    "Ahead of Deepavali and year-end"
+  ],
+  [
+    "Interview",
+    "Before annual budgets close"
+  ],
+  [
+    "Plan",
+    "Christmas and year-end slowdown"
+  ]
+];
+const tips = {
+  "Apply": [
+    "Find and pursue suitable opportunities",
+    [
+      [
+        "Resume & CV",
+        "Tailor to job requirements and ATS"
+      ],
+      [
+        "Portfolio",
+        "Showcase relevant projects and achievements"
+      ],
+      [
+        "LinkedIn",
+        "Update profile and professional visibility"
+      ],
+      [
+        "Job Platforms",
+        "LinkedIn, JobStreet, Hiredly and Indeed"
+      ],
+      [
+        "Application Tracker",
+        "Track applications and follow-ups"
+      ]
+    ]
+  ],
+  "Interview": [
+    "Demonstrate skills and suitability",
+    [
+      [
+        "Company Research",
+        "Understand business, culture and role"
+      ],
+      [
+        "Interview Preparation",
+        "Practise common and technical questions"
+      ],
+      [
+        "STAR Method",
+        "Structure answers using real experiences"
+      ],
+      [
+        "Follow-up",
+        "Check application progress professionally"
+      ]
+    ]
+  ],
+  "Negotiate": [
+    "Secure a competitive employment package",
+    [
+      [
+        "Market Salary",
+        "Research industry salary benchmarks"
+      ],
+      [
+        "Expected Salary",
+        "Define target and minimum acceptable salary"
+      ],
+      [
+        "Compensation",
+        "Compare salary, bonus and benefits"
+      ],
+      [
+        "Employment Terms",
+        "Review flexibility, leave and career growth"
+      ]
+    ]
+  ],
+  "Switch": [
+    "Ensure a smooth employment transition",
+    [
+      [
+        "Offer Letter",
+        "Secure a written offer before resigning"
+      ],
+      [
+        "Annual Bonus",
+        "Check eligibility and payout date"
+      ],
+      [
+        "Notice Period",
+        "Align resignation with new joining date"
+      ],
+      [
+        "Resignation",
+        "Submit formal notice professionally"
+      ],
+      [
+        "Handover",
+        "Complete responsibilities and documentation"
+      ]
+    ]
+  ],
+  "Plan": [
+    "Prepare for future career opportunities",
+    [
+      [
+        "Career Direction",
+        "Identify target roles and industries"
+      ],
+      [
+        "Skill Gap",
+        "Identify areas for improvement"
+      ],
+      [
+        "Upskilling",
+        "Develop relevant skills and certifications"
+      ],
+      [
+        "Networking",
+        "Build professional connections"
+      ],
+      [
+        "Financial Readiness",
+        "Maintain sufficient emergency savings"
+      ]
+    ]
+  ]
+};
+const $=id=>document.getElementById(id), names='January February March April May June July August September October November December'.split(' ');
+const actions=Object.keys(tips), colors=['#7fe4aa','#88cbff','#ffb36b','#c6a4ff','#ffdf62'];
+const ink='#142448', paper='#fffef4';
+const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const svg=(w,h,size,body)=>`<svg aria-hidden="true" viewBox="0 0 ${w} ${h}" width="${size}">${body}</svg>`;
+// Hand-set bitmap lettering and Kuala Lumpur skyline
+const glyph={2:[14,17,1,6,8,16,31],0:[14,17,19,21,25,17,14],7:[31,1,2,4,8,8,8],M:[17,27,21,21,17,17,17],A:[14,17,17,31,17,17,17],L:[16,16,16,16,16,16,31],Y:[17,17,10,4,4,4,4],S:[15,16,16,14,1,1,30],I:[31,4,4,4,4,4,31],J:[7,2,2,2,2,18,12],O:[14,17,17,17,17,17,14],B:[30,17,17,30,17,17,30],W:[17,17,17,21,21,27,17],T:[31,4,4,4,4,4,4],C:[15,16,16,16,16,16,15],H:[17,17,17,31,17,17,17]};
+let logo='';
+[...'2027 MALAYSIA JOB SWITCH'].forEach((ch,i)=>glyph[ch]?.forEach((row,y)=>{for(let x=0;x<5;x++)if(row&(16>>x))logo+=rect(i*6+x,y,1.18,1.16,ink)}));
+$('title').innerHTML='<span class="sr">2027 Malaysia Job Switch</span>'+svg(144,7.3,'100%',logo);
+let city='<circle cx="146" cy="38" r="28" fill="#ffcb62"/>';
+for(const [x,y] of [[15,31],[73,12],[166,19],[198,8]])city+=rect(x,y,26,3,paper)+rect(x+5,y-3,16,3,paper)+rect(x+8,y-5,7,2,paper);
+for(let x=40;x<220;x+=10){const y=40+x%19;city+=rect(x,y,9,72-y,'#77bbb9')+rect(x+2,y-3,5,3,'#77bbb9')}
+city+=rect(89,11,1,16,ink)+rect(88,22,3,47,'#365180')+rect(85,32,9,4,ink)+rect(83,27,13,6,ink)+rect(84,28,11,2,'#fc997a')+rect(86,25,7,2,ink);
+city+=rect(122,39,32,4,ink)+rect(122,40,32,1,'#adf7f0');
+for(const x of [122,153]){
+ city+=rect(x,3,1,17,ink)+rect(x-1,10,3,10,ink);
+ for(let y=15;y<70;y+=3){const r=Math.min(9,2+Math.floor((y-15)/5));city+=rect(x-r,y,r*2+1,3,ink)+rect(x-r+1,y,r*2-1,2,'#568db1')+rect(x-r+2,y,r,2,'#d9faf1')+rect(x+2,y,1,2,paper)}
+}
+for(const [x,y,w] of [[55,52,15],[73,57,9],[97,44,15],[135,54,10],[169,39,12],[183,46,17],[204,33,15]]){
+ city+=rect(x,y,w,72-y,ink)+rect(x+2,y-3,w-4,3,ink);
+ for(let a=x+2;a<x+w-1;a+=4)for(let b=y+2;b<69;b+=5)city+=rect(a,b,2,3,(a+b)%3?'#6cacc5':'#ffda80');
+}
+for(let x=6;x<228;x+=7){const y=62+x%7;city+=rect(x,y,12,72-y,ink)+rect(x+2,y-2,8,2,ink)+rect(x+2,y,8,3,'#289080')+rect(x+3,y-1,4,2,'#70c788')}
+$('scene').innerHTML=city;
+// Original 16-unit sprites
+const path=(d,c=ink)=>`<path fill="${c}" d="${d}"/>`;
+const box=(x,y,w,h,c)=>rect(x,y,w,h,ink)+rect(x+1,y+1,w-2,h-2,c);
+function sprite(i,c){
+ const red='#ed5352',gold='#ffce50',green='#36bf89';
+ switch(i){
+ case 0:return box(3,1,11,14,paper)+rect(5,4,6,1,ink)+rect(5,7,6,1,ink)+rect(5,10,4,1,ink)+rect(10,11,3,3,green);
+ case 1:return box(5,6,11,8,c)+rect(12,14,2,2,ink)+box(0,1,12,8,paper)+rect(2,9,2,2,ink)+[2,5,8].map(x=>rect(x,4,2,1,ink)).join('');
+ case 2:return path('M0 4h5v1h2V4h5V3h4v8h-3v2h-2v1H5v-1H3v-2H0z')+rect(1,5,2,5,c)+rect(13,4,2,6,c)+path('M4 6h2v1H5v2h3V8h1v1h1v1h1v2H9v1H6v-1H5v-2H4zM6 8V7h1V6h1V5h4v5h-1V8h-1V7H8v1z','#ffd2a0');
+ case 3:return box(5,1,6,5,paper)+box(0,4,16,11,c)+rect(1,6,14,2,'#ffffff66')+rect(1,8,14,1,ink)+box(6,7,4,4,gold);
+ case 4:return path('M5 0h6v2h2v2h1v5h-2v2h-1v4H9v1H7v-1H5v-4H4V9H2V4h1V2h2z')+path('M5 2h6v1h1v2h1v3h-2v2H5V8H3V5h1V3h1z',gold)+rect(5,4,2,3,paper)+rect(6,12,4,1,paper);
+ case 5:return rect(7,0,2,16,gold)+box(4,2,8,11,gold)+box(2,4,12,7,red)+rect(5,5,1,5,gold)+rect(10,5,1,5,gold);
+ case 6:return rect(7,0,1,4,ink)+path('M7 2h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1V8h2V6h2V4h2z')+path('M7 4h2v2h2v2h2v2h-2v2H9v2H7v-2H5v-2H3V8h2V6h2z',green)+rect(7,8,2,2,gold)+rect(5,6,2,2,gold)+rect(9,10,2,2,gold);
+ case 7:return rect(1,1,1,15,ink)+box(2,1,14,10,paper)+[2,4,6,8].map(y=>rect(3,y,12,1,red)).join('')+rect(3,2,6,5,'#19367f')+rect(4,3,2,3,gold)+rect(7,4,1,1,gold);
+ case 8:return path('M8 0h1v3h2v4H9v2H6V7H5V4h2V2h1z',gold)+rect(7,5,2,4,red)+path('M0 8h16v3h-2v2h-2v2H4v-2H2v-2H0z')+rect(1,9,14,2,red)+rect(4,11,8,2,gold);
+ case 9:return box(1,5,14,10,red)+box(0,4,16,4,gold)+rect(7,4,2,10,gold)+box(3,0,5,5,red)+box(8,0,5,5,red);
+ case 10:return box(1,3,14,11,paper)+rect(2,4,12,2,red)+rect(4,1,2,4,ink)+rect(10,1,2,4,ink)+rect(4,8,3,3,green)+rect(9,8,3,3,ink);
+ case 11:return box(1,1,14,11,'#7edcd9')+rect(6,12,4,2,ink)+rect(4,14,8,1,ink)+rect(3,3,6,1,paper)+rect(3,4,1,3,paper);
+ case 12:return box(1,4,14,10,'#ffe59a')+path('M1 4h2v2h2v1h2v1h2V7h2V6h2V4h2v2h-2v1h-2v1H9v1H7V8H5V7H3V6H1z');
+ }
+}
+const groups=months.map(([label])=>label.split(' & ').map(a=>actions.indexOf(a)));
+const badge=i=>`<span class="tag" style="--c:${colors[i]}">${svg(16,16,16,sprite(i,colors[i]))}${actions[i]}</span>`;
+const folder=i=>svg(26,22,42,box(1,2,11,6,colors[i])+box(1,5,24,16,colors[i])+rect(2,6,22,2,paper)+`<g transform="translate(6 6) scale(.85)">${sprite(i,colors[i])}</g>`);
+const art=[12,5,6,2,3,11,3,7,10,8,1,9];
+$('grid').innerHTML=names.map((name,m)=>`<button class="month" data-month="${m}"><b>${name}</b>${svg(16,16,39,sprite(art[m],colors[groups[m][0]]))}<span class="badges">${groups[m].map(badge).join('')}</span></button>`).join('');
+$('filters').innerHTML=['All',...actions].map((a,i)=>`<button data-filter="${i-1}" aria-pressed="${!i}">${i?`<span class="dot" style="--c:${colors[i-1]}"></span>`:''}${a}</button>`).join('');
+$('folders').innerHTML=actions.map((a,i)=>`<button class="folder" data-folder="${i}">${folder(i)}${a}</button>`).join('');
+const matches=i=>names.map((_,m)=>m).filter(m=>groups[m].includes(i));
+function highlight(i){
+ Array.from($('filters').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i+1)));
+ Array.from($('grid').children).forEach((b,m)=>b.className='month'+(i<0?'':groups[m].includes(i)?' match':' other'));
+ $('status').textContent=i<0?'Select a month or open a tips folder.':actions[i]+': '+matches(i).map(m=>names[m]).join(', ');
+}
+const panel=$('panel');
+const year='<button data-return>Year overview</button>';
+const monthLink=(m,label)=>`<button data-month="${m}">${label||names[m]}</button>`;
+function show(caption,title,body,nav=year){
+ $('caption').textContent=caption;
+ $('detail').innerHTML=`<h2 tabindex="-1" id="heading">${title}</h2>`+body;
+ $('nav').innerHTML=nav;
+ if(!panel.open)panel.showModal();
+ panel.scrollTop=0;$('heading').focus({preventScroll:true});beep(690);
+}
+function month(m){
+ const links=groups[m].map(i=>`<button data-folder="${i}" data-from="${m}">Open ${actions[i]} tips</button>`).join('');
+ show('Job Switch Calendar',names[m]+' 2027',`<div class="badges">${groups[m].map(badge).join('')}</div><p>${months[m][1]}</p><small>Suggested timing only. Hiring varies by employer and industry.</small>${links}`,
+ (m?monthLink(m-1,'← '+names[m-1].slice(0,3)):'')+year+(m<11?monthLink(m+1,names[m+1].slice(0,3)+' →'):''));
+}
+function guide(i,from){
+ const [intro,list]=tips[actions[i]];
+ show('Job Switch Tips',actions[i],`<p>${intro}</p><ul>${list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><b>Suggested months</b><div>${matches(i).map(m=>monthLink(m)).join('')}</div>`,(from!==undefined?monthLink(+from,'← '+names[from]):'')+year);
+}
+let audio,enabled=false;
+function mute(){enabled=false;$('sound').textContent='Sound: Off';$('sound').setAttribute('aria-pressed','false')}
+function beep(freq){
+ if(!enabled)return;
+ try{
+  const tone=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime;
+  tone.frequency.value=freq;gain.gain.setValueAtTime(.045,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.09);
+  tone.connect(gain).connect(audio.destination);tone.start();tone.stop(t+.1);
+ }catch{mute()}
+}
+$('sound').onclick=async()=>{
+ if(enabled)return mute();
+ try{
+  audio??=new AudioContext();await audio.resume();if(audio.state!=='running')throw Error();
+  enabled=true;$('sound').textContent='Sound: On';$('sound').setAttribute('aria-pressed','true');beep(540);
+ }catch{mute();$('status').textContent='Sound unavailable. You can still explore every month.'}
+};
+$('help').onclick=()=>show('Career OS 2027','How to explore',`<p>Choose a month to see a suggested career move and why it might fit. Use the action filters to highlight matching months. February appears under both Apply and Interview.</p><p>Open a folder for preparation tips and links back to the calendar. Press Escape to close a window.</p><p>Use these suggestions as a starting point, not a hiring forecast.</p>`);
+$('close').onclick=()=>panel.close();panel.onclose=()=>beep(330);
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if('filter' in d){highlight(+d.filter);beep(430)}
+ if('month' in d)month(+d.month);
+ if('folder' in d)guide(+d.folder,d.from);
+ if('return' in d){highlight(-1);panel.close()}
+});
+</script>
+</body>
+</html>
