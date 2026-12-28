@@ -1,346 +1,257 @@
 <!doctype html>
-<html lang="en-MY">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 Malaysia Job Switch | Career OS</title>
+<title>Faith Mobile — Weekly Project Briefing | 28 December 2026</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#142448;--grey:#e1e1da;--deep:#193c81;--edge:inset 2px 2px white,inset -2px -2px #92979f}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#138e89 radial-gradient(#096f704d 1px,transparent 1px) 0 0/6px 6px;color:var(--ink);font:16px/1.4 Verdana,Arial,sans-serif;padding:3vh 3vw}
-button,main,dialog{color:inherit;background:var(--grey);border:2px solid var(--ink);box-shadow:var(--edge);font:inherit}
-main,dialog{padding:5px;box-shadow:var(--edge),6px 6px #10244088;width:min(1100px,94vw);animation:open .2s ease-out}
-button{cursor:pointer;min-height:44px;font-weight:bold;padding:5px 12px}
-button:hover{background:#fff8d9}
-button:active,[aria-pressed=true]{box-shadow:inset 2px 2px #848794,inset -2px -2px white;background:#cbd3dd}
-button:focus-visible{outline:3px dashed #ac1847;outline-offset:2px;z-index:1}
-header,footer,.line,.nav,.pair,.filters,.badges{display:flex;align-items:center;gap:8px}
-header{background:linear-gradient(90deg,#102962,#235cab);color:white;padding:4px 6px;font:bold 17px 'Courier New',monospace}
-header button{color:var(--ink);font:bold 14px Arial;min-height:34px;min-width:36px;padding:4px 9px}
-header button:focus-visible{outline-color:#ffe764}
-.push{margin-left:auto}
-svg{display:block;shape-rendering:crispEdges}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#fff7db 33%,#a6ebe2 80%);border:2px solid;margin:14px 14px 0;padding:clamp(25px,3vw,40px) 3%}
-#scene{position:absolute;right:0;bottom:0;width:47%;height:100%;z-index:-1}
-h1{margin:0;width:60%}h1 svg{width:100%;filter:drop-shadow(0 3px #efb859)}
-.hero p{font:bold clamp(14px,1.5vw,19px) 'Courier New',monospace;margin:16px 0 0}
-section{margin:16px 15px}
-h2{font:bold 20px 'Courier New',monospace;margin:0}
-.line{margin:0 0 12px;flex-wrap:wrap}.line:after{content:'';flex:1;height:2px;background:#9fa4a7;box-shadow:0 2px white}
-.filters{order:2;flex-wrap:wrap;gap:4px}.filters button{font-size:13px;padding:4px 8px;min-height:34px;display:flex;align-items:center;gap:5px}
-.dot{background:var(--c);border:1px solid;width:11px;height:11px}
-#grid,#folders{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.month{position:relative;text-align:left;background:#fffef4;box-shadow:inset -3px -3px #d0d0c8,2px 2px #89949c;padding:13px 12px;min-height:98px;transition:transform .12s}
-.month:hover,.folder:hover{transform:translateY(-2px)}.month:active,.folder:active{transform:translate(1px,2px)}
-.month b{font:bold 21px 'Courier New',monospace;letter-spacing:-.7px}
-.month>svg{position:absolute;right:10px;top:9px;width:39px}
-.badges{gap:4px;flex-wrap:wrap;margin-top:10px}
-.tag{background:var(--c);border:1.5px solid var(--ink);padding:2px 7px;font:bold 14px Arial;display:inline-flex;align-items:center;gap:5px}
-.match{background:#fff5c1;outline:2px solid #153984;outline-offset:1px}.other{background:#e9e9e6;filter:grayscale(1)}
-#folders{grid-template-columns:repeat(5,1fr)}.folder{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 0;background:#ecece6;font:bold 16px 'Courier New',monospace}.folder svg{width:42px}
-footer{font:14px 'Courier New',monospace;box-shadow:inset 1px 1px #888,inset -1px -1px white;padding:6px 10px;margin:5px}
-footer:before{content:'';width:9px;height:9px;background:#40c58a;border:1px solid}
-dialog{padding:5px;color:var(--ink);width:min(540px,94vw);max-height:92dvh}dialog::backdrop{background:#081c41a1}
-article{padding:20px;background:#fffef4;border:2px inset;margin:6px;line-height:1.55}article h2{font-size:25px}article button{margin:3px 4px 3px 0;font-size:15px}article p{margin:10px 0}article small{display:block;margin:16px 0;color:#47566f}
-.nav{justify-content:space-between;flex-wrap:wrap;margin:6px}.nav button{font-size:14px}
-ul{padding:0;list-style:none}li{border-top:1px dashed #9696a1;padding:7px 0;font-size:15px}li b{display:block}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@keyframes open{from{transform:translateY(8px) scale(.98);opacity:.3}}
-@keyframes bob{to{transform:translateY(-2px)}}
-.month:hover>svg{animation:bob .45s steps(2) infinite alternate}
-@media(max-width:1000px){#grid{grid-template-columns:repeat(3,1fr)}.folder{flex-direction:column;gap:4px}.hero p{max-width:55%}.filters button,header button{min-height:44px}}
-@media(max-width:760px){#grid{grid-template-columns:repeat(2,1fr)}.filters{width:100%}.hero{padding:20px 12px 115px}.hero p{max-width:none;margin-top:10px}h1{width:100%}#scene{height:110px;width:100%}.hero{background:linear-gradient(#fff7db 35%,#a6ebe2)}#folders{grid-template-columns:repeat(3,1fr)}.folder{font-size:14px}footer span{display:none}}
-@media(max-width:530px){body{padding:6px}main{width:calc(100vw - 12px);padding:3px}section,.hero{margin:12px 5px}.month{padding:10px 6px;min-height:94px}.month b{font-size:17px}.month>svg{width:26px;right:5px}.tag{font-size:12px;padding:3px;gap:2px}.tag svg{width:13px}.badges{gap:2px}#grid,#folders{gap:8px}.filters button{font-size:12px;padding:3px 6px}header{font-size:15px;gap:4px}header button{padding:4px}article{padding:12px}.nav button{padding:4px 7px}.folder{font-size:13px}}
-@media(max-width:370px){.month>svg,.tag svg,header>svg{display:none}.folder{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--ink:#101e37;--blue:#1655de;--line:#dbe3ef;--muted:#50617c;--pad:clamp(20px,5vw,100px);font:16px/1.5 'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:white}
+body,h1,h2,h3,p{margin:0}body{background:white}body.ready{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+[hidden],body:not(.ready) nav,body:not(.ready) footer{display:none!important}
+header,footer,nav,.brand,button,.meta,.meta span,.controls,.position,.segments,.label{display:flex;align-items:center}
+header,footer{padding:0 var(--pad);justify-content:space-between;min-height:clamp(72px,10vh,104px);gap:12px}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);position:relative}
+.brand{gap:11px;font-size:22px;font-weight:700;letter-spacing:-.9px}.mark{width:36px;height:38px}
+button,summary{cursor:pointer;font:inherit;font-size:15px;font-weight:600;color:inherit}
+button{border:1px solid transparent;background:none;justify-content:center;gap:10px;min-width:44px;min-height:44px;border-radius:9px;padding:0 12px}
+button:hover:not(:disabled),summary:hover,details[open] summary{background:#eff5ff;color:#144fc9}
+button:disabled{opacity:.42;cursor:default}:focus-visible{outline:3px solid #3577f8;outline-offset:3px}
+.icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+nav:before{content:'';height:22px;width:1px;background:var(--line);order:1;margin:0 12px}#full{order:2;padding:0}nav:has(#full[hidden]):before{display:none}
+main{overflow:auto;min-height:0}section{min-height:100%;display:grid;align-items:center;position:relative;isolation:isolate;padding:5vh 8vw}
+article{width:min(100%,1420px);margin:auto;min-width:0}p{color:var(--muted);font-size:clamp(17px,1.45vw,25px);max-width:68ch}
+.cover{background:linear-gradient(115deg,#fff 19%,#f7fbff 54%,#e3efff);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.label{gap:14px;color:var(--blue);font-size:clamp(12px,1vw,16px);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.label:before{content:'';width:40px;height:3px;background:currentColor}
+h1{font-size:clamp(48px,7.15vw,144px);line-height:.99;letter-spacing:-.068em;margin:.32em 0 .28em -.05em}h1 span{color:var(--blue)}
+.cover p{font-size:clamp(18px,1.92vw,36px);letter-spacing:-.025em}
+.meta{gap:22px;margin-top:clamp(32px,7vh,92px);font-weight:500;font-size:clamp(15px,1.19vw,21px)}.meta span{gap:10px}.meta span+span{padding-left:22px;border-left:1px solid #c4cfdf}.meta svg{color:var(--blue)}
+h2{font-size:clamp(36px,4.3vw,86px);line-height:1.06;letter-spacing:-.053em;margin:.42em 0 .65em;max-width:23ch;text-wrap:balance}
+h3{font-size:clamp(23px,2.2vw,44px);line-height:1.2;letter-spacing:-.035em;margin:.38em 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin:4vh 0}.pair>div,.rows>div,details{border-top:1px solid var(--line);padding:1.8vh 0}
+.pair>div{border-top:3px solid currentColor}.pair h3{color:var(--ink)}.ok{color:#027452}.bad{color:#bf293b}.wait{color:#945100}b{font-size:clamp(16px,1.25vw,23px)}
+.note{background:#eef5ff;padding:1.1em 1.35em;border-left:3px solid var(--blue);color:#163c82}
+summary{display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.45vw,26px);min-height:44px;padding:5px 8px;letter-spacing:-.02em}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:var(--blue);margin-left:auto;font-size:24px}details[open] summary:after{content:'−'}summary b{min-width:9em}details p{margin:12px 8px}details{padding:1vh 0}
+.rows>div{display:grid;grid-template-columns:1.1fr .85fr 1.7fr;gap:2vw;align-items:baseline;font-size:clamp(16px,1.33vw,24px)}.rows span{color:var(--muted)}.rows .keys,.num{font-weight:bold;color:var(--blue);font-size:14px;text-transform:uppercase;letter-spacing:.09em}
+.position{gap:12px;font-size:15px;font-weight:600}#count{color:var(--blue);font-variant-numeric:tabular-nums}#count span{color:var(--muted);font-weight:400}#name{border-left:1px solid var(--line);padding-left:14px}
+.controls{gap:10px}.controls button,#close{border-color:var(--line)}#next{color:white;background:var(--blue);border:0;padding:0 20px}#next:hover{background:#113fa8;color:white}
+.segments{position:absolute;left:50%;transform:translateX(-50%)}.segments button{padding:0 3px;border:0;min-width:0;width:clamp(28px,3.4vw,64px)}.segments button:after{content:'';width:100%;height:5px;background:#dfe6f0;border-radius:5px}.segments button[aria-current]:after,.segments button:hover:after{background:var(--blue)}
+dialog{width:min(580px,94vw);border:none;color:inherit;padding:24px;border-radius:18px;max-height:90dvh}dialog::backdrop{background:#0d214a66}#close{float:right}dialog h2{font-size:32px;margin:6px 0 22px}#list button{width:100%;justify-content:start;text-align:left;min-height:50px;border-bottom-color:var(--line)}#list button[aria-current]{background:#edf4ff;color:var(--blue)}#shortcuts{display:flex;flex-wrap:wrap;margin-top:15px;color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){.ready article{animation:appear .21s ease-out}.ready article>:nth-child(n+3){animation:appear .22s .06s backwards}button{transition:background .14s}@keyframes appear{from{opacity:0;transform:translateY(5px)}}}
+@media(max-width:1050px){.segments{display:none}}
+@media(max-width:760px){section{padding:34px 6vw}.pair{grid-template-columns:1fr;gap:16px;margin:22px 0}.cover{align-items:start;padding-top:9vh;padding-bottom:26vh}.cover article{margin:0}.meta{flex-wrap:wrap;gap:12px;font-size:14px}.meta span+span{padding-left:12px}.meta span{gap:6px}.rows>div{grid-template-columns:1fr auto}.rows span{grid-column:1/-1}.rows .keys{display:none}summary{flex-wrap:wrap;gap:4px}summary b{min-width:100%}.position{font-size:13px;gap:6px}#name{padding-left:6px;line-height:1.15}#count{white-space:nowrap}.brand{font-size:18px;gap:5px}.mark{width:28px}nav:before{margin:0 2px}nav button{padding:0 6px;font-size:14px}.controls{gap:6px}.controls button,#next{padding:0 9px}}
+@media(max-width:520px){h1{font-size:12vw}#overview span,#action{display:none}.cover p{font-size:4.55vw}.meta{align-items:start;flex-direction:column}.meta span+span{border:none;padding:0}}
+@media(max-height:560px){header,footer{min-height:54px}.cover{padding-block:28px}h1{font-size:min(9vw,60px)}.meta{margin-top:20px}canvas{opacity:.28}}
 </style>
 </head>
 <body>
-<main>
-<header><svg width="32" height="28" viewBox="0 0 16 14" aria-hidden="true"><path fill="#faf4dd" d="M1 0h14v11H1zM6 11h4v2h3v1H3v-1h3z"/><path fill="#112044" d="M2 1h12v8H2z"/><path fill="#59dbbb" d="M3 2h10v6H3z"/><path fill="white" d="M4 3h3v1H5v2H4z"/></svg>Career OS 2027<button id="sound" aria-pressed="false" class="push">Sound: Off</button><button id="help" aria-label="Help">?</button></header>
-<div class="hero"><svg id="scene" aria-hidden="true" viewBox="0 0 220 72" preserveAspectRatio="xMaxYMax meet"></svg><h1 id="title">2027 Malaysia Job Switch</h1><p>Apply, Interview, Negotiate, Switch or Plan?</p></div>
-<section aria-label="Year overview"><div class="line"><h2>Job Switch Calendar</h2><div class="filters" id="filters" role="group" aria-label="Highlight months by action"></div></div><div id="grid"></div></section>
-<section><div class="line"><h2>Job Switch Tips</h2></div><div id="folders"></div></section>
-<footer><div id="status" role="status">Select a month or open a tips folder.</div><span class="push">MY / 2027</span></footer>
-<noscript>Enable JavaScript to explore the calendar and tips.</noscript>
+<header>
+<div class="brand"><svg class="mark" viewBox="0 0 36 38" aria-hidden="true"><path fill="#1554e1" d="M2 9Q2 3 8 3H35L29 12H2ZM2 15H27L21 24H2Z"/><path fill="#609eff" d="M2 27H16L10 36H2Z"/></svg>Faith Mobile</div>
+<nav aria-label="Presentation tools">
+<button id="overview" aria-label="Overview" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Overview</span></button>
+<button id="full" aria-label="Enter fullscreen" title="Enter fullscreen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</nav>
+</header>
+<main id="stage">
+<section class="cover" data-name="Opening">
+<canvas id="wave" aria-hidden="true"></canvas>
+<article>
+<div class="label">Distribution Update</div>
+<h1>Weekly Project<br><span>Briefing</span></h1>
+<p>Progress, Roadblocks &amp; Next Steps</p>
+<div class="meta">
+<span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><time datetime="2026-12-28">Monday, 28 December 2026</time></span>
+<span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>Aiman</span>
+</div>
+</article></section>
+<section data-name="Executive Snapshot"><article>
+<div class="label">Executive Snapshot</div>
+<h2>Android is live.<br>iOS remains blocked.</h2>
+<div class="pair">
+<div class="ok"><b>✓ Operational</b><h3>Android</h3><p>Users can download Faith Mobile from Google Play.</p></div>
+<div class="bad"><b>⊘ Blocked</b><h3>iOS</h3><p>Apple Developer Program enrollment is on hold. There is no confirmed release date.</p></div>
+</div>
+<p class="note">Management needs to choose a preferred account strategy and identify who can represent the company.</p>
+</article></section>
+<section data-name="Progress &amp; Achievements"><article>
+<div class="label">Progress &amp; Achievements</div>
+<h2>Apple acknowledged the support case.</h2>
+<details><summary><b class="ok">✓ Completed</b>Android publishing</summary><p>Faith Mobile is operational on Google Play. The enrollment issue affects iOS only.</p></details>
+<details><summary><b class="ok">✓ Completed</b>Email verification</summary><p>The account email was verified, but two-factor authentication is still incomplete.</p></details>
+<details><summary><b class="ok">✓ 24 Dec 2026</b>Apple Support Malaysia contacted</summary><p>General support referred the team to the FAQs. The account and enrollment issues remain unresolved.</p></details>
+<details><summary><b class="ok">✓ 24 Dec 2026</b>Developer Support case submitted</summary><p>Apple acknowledged receipt. The team is waiting for guidance on how to proceed.</p></details>
+<p class="note">Next milestone: a response from Apple Developer Support.</p>
+</article></section>
+<section data-name="Critical Roadblocks"><article>
+<div class="label">Critical Roadblocks</div>
+<h2>Email verification alone didn’t restore access.</h2>
+<div class="pair">
+<div class="bad"><b>01 / Authentication</b><h3>Verification codes aren’t arriving.</h3><p>The team cannot complete two-factor authentication for the corporate Apple Account.</p></div>
+<div class="bad"><b>02 / Enrollment</b><h3>The attempt limit was reached.</h3><p>The team exceeded the maximum number of enrollment attempts and cannot proceed.</p></div>
+</div>
+<p class="note">General support couldn’t resolve either issue. The team needs Apple’s guidance on account access and a possible reset.</p>
+</article></section>
+<section data-name="Delivery Impact"><article>
+<div class="label">Delivery Impact</div>
+<h2>What can users access today?</h2>
+<div class="rows">
+<div><b>Android users</b><strong class="ok">✓ Available</strong><span>Google Play distribution continues.</span></div>
+<div><b>iOS users</b><strong class="bad">⊘ Blocked</strong><span>The team cannot publish the iOS app until enrollment is resolved.</span></div>
+<div><b>iOS release date</b><strong class="wait">◷ Unconfirmed</strong><span>Apple’s response and organisation approval are still outstanding.</span></div>
+</div>
+<p class="note">We can set a follow-up date now, even though we can’t confirm an iOS release date.</p>
+</article></section>
+<section data-name="Path to Resolution"><article>
+<div class="label">Path to Resolution</div>
+<h2>What needs to happen next?</h2>
+<p>Proposed path only. All milestone dates remain unconfirmed.</p>
+<div class="pair">
+<div><b class="num">Management</b><h3>Choose a preferred account and representative.</h3></div>
+<div class="wait"><b>◷ Apple Developer Support</b><h3>Advise on access and the enrollment limit.</h3></div>
+</div>
+<details><summary><b class="wait">01 / Pending</b>Resolve access and enrollment restrictions</summary><p>Ask Apple about resetting the restriction. Recover the corporate account or use an authorised alternative only if Apple permits it.</p></details>
+<details><summary><b class="wait">02 / Pending</b>Complete organisation enrollment</summary><p>The authorised representative can proceed once the restrictions are resolved. Apple must verify and approve the organisation.</p></details>
+<details><summary><b class="bad">03 / Blocked</b>Publish for iOS</summary><p>Once enrollment is approved, reassess the publishing schedule and update stakeholders.</p></details>
+</article></section>
+<section data-name="Action Plan"><article>
+<div class="label">Action Plan</div>
+<h2>Proposed owners and timing</h2>
+<div class="rows">
+<div class="keys">Action<span style="color:inherit">Owner</span>Timing or trigger</div>
+<div><b>Monitor the case</b>Aiman<span>Until Apple responds</span></div>
+<div><b>Request a reset</b>Aiman<span>Agree a follow-up date today</span></div>
+<div><b>Choose a strategy</b>Management<span>Today, subject to Apple’s guidance</span></div>
+<div><b>Nominate a representative</b>Management<span>During this discussion</span></div>
+<div><b>Update stakeholders</b>Aiman<span>When Apple replies or delivery status changes</span></div>
+<div><b>Resume enrollment</b>Project team<span>Once access and restrictions are resolved</span></div>
+</div>
+</article></section>
+<section data-name="Management Decisions"><article>
+<div class="label">Management Decisions</div>
+<h2>Two decisions for today</h2>
+<div class="pair">
+<div><b class="num">01 / Account strategy</b><h3>Should we prioritise recovery or pursue an alternative account if Apple allows it?</h3></div>
+<div><b class="num">02 / Account ownership</b><h3>Who will be authorised to represent the company for enrollment?</h3></div>
+</div>
+<p class="note"><strong>Before we close:</strong> confirm action owners, the Apple follow-up date and our next check-in. The iOS release date remains open.</p>
+</article></section>
 </main>
-<dialog id="panel" aria-labelledby="heading"><header><span id="caption"></span><button id="close" class="push" aria-label="Close window">×</button></header><article id="detail"></article><div class="nav" id="nav"></div></dialog>
+<footer>
+<div class="position" role="status" aria-atomic="true"><div id="count"></div><div id="name"></div></div>
+<div class="segments" id="segments" role="group" aria-label="Jump to section"></div>
+<div class="controls">
+<button id="prev" aria-label="Previous section"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<button id="next"><span id="action">Next</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="arrow" d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div></footer>
+<dialog id="menu" aria-labelledby="title"><button id="close" aria-label="Close overview">✕</button><h2 id="title">Overview</h2><div id="list"></div>
+<div id="shortcuts"><button id="summary">Executive snapshot</button><button id="restart">Restart briefing</button></div></dialog>
 <script>
 'use strict';
-const months = [
-  [
-    "Apply",
-    "Fresh budgets before CNY"
-  ],
-  [
-    "Apply & Interview",
-    "CNY and Ramadan slowdown"
-  ],
-  [
-    "Interview",
-    "Raya slowdown and recovery"
-  ],
-  [
-    "Negotiate",
-    "Post-Raya hiring opportunities"
-  ],
-  [
-    "Switch",
-    "Bonus, appraisal and Aidiladha"
-  ],
-  [
-    "Switch",
-    "Mid-year hiring opportunities"
-  ],
-  [
-    "Switch",
-    "Mid-year hiring opportunities"
-  ],
-  [
-    "Apply",
-    "Second hiring window and Merdeka"
-  ],
-  [
-    "Apply",
-    "Malaysia Day, minimal disruption"
-  ],
-  [
-    "Apply",
-    "Ahead of Deepavali and year-end"
-  ],
-  [
-    "Interview",
-    "Before annual budgets close"
-  ],
-  [
-    "Plan",
-    "Christmas and year-end slowdown"
-  ]
-];
-const tips = {
-  "Apply": [
-    "Find and pursue suitable opportunities",
-    [
-      [
-        "Resume & CV",
-        "Tailor to job requirements and ATS"
-      ],
-      [
-        "Portfolio",
-        "Showcase relevant projects and achievements"
-      ],
-      [
-        "LinkedIn",
-        "Update profile and professional visibility"
-      ],
-      [
-        "Job Platforms",
-        "LinkedIn, JobStreet, Hiredly and Indeed"
-      ],
-      [
-        "Application Tracker",
-        "Track applications and follow-ups"
-      ]
-    ]
-  ],
-  "Interview": [
-    "Demonstrate skills and suitability",
-    [
-      [
-        "Company Research",
-        "Understand business, culture and role"
-      ],
-      [
-        "Interview Preparation",
-        "Practise common and technical questions"
-      ],
-      [
-        "STAR Method",
-        "Structure answers using real experiences"
-      ],
-      [
-        "Follow-up",
-        "Check application progress professionally"
-      ]
-    ]
-  ],
-  "Negotiate": [
-    "Secure a competitive employment package",
-    [
-      [
-        "Market Salary",
-        "Research industry salary benchmarks"
-      ],
-      [
-        "Expected Salary",
-        "Define target and minimum acceptable salary"
-      ],
-      [
-        "Compensation",
-        "Compare salary, bonus and benefits"
-      ],
-      [
-        "Employment Terms",
-        "Review flexibility, leave and career growth"
-      ]
-    ]
-  ],
-  "Switch": [
-    "Ensure a smooth employment transition",
-    [
-      [
-        "Offer Letter",
-        "Secure a written offer before resigning"
-      ],
-      [
-        "Annual Bonus",
-        "Check eligibility and payout date"
-      ],
-      [
-        "Notice Period",
-        "Align resignation with new joining date"
-      ],
-      [
-        "Resignation",
-        "Submit formal notice professionally"
-      ],
-      [
-        "Handover",
-        "Complete responsibilities and documentation"
-      ]
-    ]
-  ],
-  "Plan": [
-    "Prepare for future career opportunities",
-    [
-      [
-        "Career Direction",
-        "Identify target roles and industries"
-      ],
-      [
-        "Skill Gap",
-        "Identify areas for improvement"
-      ],
-      [
-        "Upskilling",
-        "Develop relevant skills and certifications"
-      ],
-      [
-        "Networking",
-        "Build professional connections"
-      ],
-      [
-        "Financial Readiness",
-        "Maintain sufficient emergency savings"
-      ]
-    ]
-  ]
-};
-const $=id=>document.getElementById(id), names='January February March April May June July August September October November December'.split(' ');
-const actions=Object.keys(tips), colors=['#7fe4aa','#88cbff','#ffb36b','#c6a4ff','#ffdf62'];
-const ink='#142448', paper='#fffef4';
-const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
-const svg=(w,h,size,body)=>`<svg aria-hidden="true" viewBox="0 0 ${w} ${h}" width="${size}">${body}</svg>`;
-// Hand-set bitmap lettering and Kuala Lumpur skyline
-const glyph={2:[14,17,1,6,8,16,31],0:[14,17,19,21,25,17,14],7:[31,1,2,4,8,8,8],M:[17,27,21,21,17,17,17],A:[14,17,17,31,17,17,17],L:[16,16,16,16,16,16,31],Y:[17,17,10,4,4,4,4],S:[15,16,16,14,1,1,30],I:[31,4,4,4,4,4,31],J:[7,2,2,2,2,18,12],O:[14,17,17,17,17,17,14],B:[30,17,17,30,17,17,30],W:[17,17,17,21,21,27,17],T:[31,4,4,4,4,4,4],C:[15,16,16,16,16,16,15],H:[17,17,17,31,17,17,17]};
-let logo='';
-[...'2027 MALAYSIA JOB SWITCH'].forEach((ch,i)=>glyph[ch]?.forEach((row,y)=>{for(let x=0;x<5;x++)if(row&(16>>x))logo+=rect(i*6+x,y,1.18,1.16,ink)}));
-$('title').innerHTML='<span class="sr">2027 Malaysia Job Switch</span>'+svg(144,7.3,'100%',logo);
-let city='<circle cx="146" cy="38" r="28" fill="#ffcb62"/>';
-for(const [x,y] of [[15,31],[73,12],[166,19],[198,8]])city+=rect(x,y,26,3,paper)+rect(x+5,y-3,16,3,paper)+rect(x+8,y-5,7,2,paper);
-for(let x=40;x<220;x+=10){const y=40+x%19;city+=rect(x,y,9,72-y,'#77bbb9')+rect(x+2,y-3,5,3,'#77bbb9')}
-city+=rect(89,11,1,16,ink)+rect(88,22,3,47,'#365180')+rect(85,32,9,4,ink)+rect(83,27,13,6,ink)+rect(84,28,11,2,'#fc997a')+rect(86,25,7,2,ink);
-city+=rect(122,39,32,4,ink)+rect(122,40,32,1,'#adf7f0');
-for(const x of [122,153]){
- city+=rect(x,3,1,17,ink)+rect(x-1,10,3,10,ink);
- for(let y=15;y<70;y+=3){const r=Math.min(9,2+Math.floor((y-15)/5));city+=rect(x-r,y,r*2+1,3,ink)+rect(x-r+1,y,r*2-1,2,'#568db1')+rect(x-r+2,y,r,2,'#d9faf1')+rect(x+2,y,1,2,paper)}
-}
-for(const [x,y,w] of [[55,52,15],[73,57,9],[97,44,15],[135,54,10],[169,39,12],[183,46,17],[204,33,15]]){
- city+=rect(x,y,w,72-y,ink)+rect(x+2,y-3,w-4,3,ink);
- for(let a=x+2;a<x+w-1;a+=4)for(let b=y+2;b<69;b+=5)city+=rect(a,b,2,3,(a+b)%3?'#6cacc5':'#ffda80');
-}
-for(let x=6;x<228;x+=7){const y=62+x%7;city+=rect(x,y,12,72-y,ink)+rect(x+2,y-2,8,2,ink)+rect(x+2,y,8,3,'#289080')+rect(x+3,y-1,4,2,'#70c788')}
-$('scene').innerHTML=city;
-// Original 16-unit sprites
-const path=(d,c=ink)=>`<path fill="${c}" d="${d}"/>`;
-const box=(x,y,w,h,c)=>rect(x,y,w,h,ink)+rect(x+1,y+1,w-2,h-2,c);
-function sprite(i,c){
- const red='#ed5352',gold='#ffce50',green='#36bf89';
- switch(i){
- case 0:return box(3,1,11,14,paper)+rect(5,4,6,1,ink)+rect(5,7,6,1,ink)+rect(5,10,4,1,ink)+rect(10,11,3,3,green);
- case 1:return box(5,6,11,8,c)+rect(12,14,2,2,ink)+box(0,1,12,8,paper)+rect(2,9,2,2,ink)+[2,5,8].map(x=>rect(x,4,2,1,ink)).join('');
- case 2:return path('M0 4h5v1h2V4h5V3h4v8h-3v2h-2v1H5v-1H3v-2H0z')+rect(1,5,2,5,c)+rect(13,4,2,6,c)+path('M4 6h2v1H5v2h3V8h1v1h1v1h1v2H9v1H6v-1H5v-2H4zM6 8V7h1V6h1V5h4v5h-1V8h-1V7H8v1z','#ffd2a0');
- case 3:return box(5,1,6,5,paper)+box(0,4,16,11,c)+rect(1,6,14,2,'#ffffff66')+rect(1,8,14,1,ink)+box(6,7,4,4,gold);
- case 4:return path('M5 0h6v2h2v2h1v5h-2v2h-1v4H9v1H7v-1H5v-4H4V9H2V4h1V2h2z')+path('M5 2h6v1h1v2h1v3h-2v2H5V8H3V5h1V3h1z',gold)+rect(5,4,2,3,paper)+rect(6,12,4,1,paper);
- case 5:return rect(7,0,2,16,gold)+box(4,2,8,11,gold)+box(2,4,12,7,red)+rect(5,5,1,5,gold)+rect(10,5,1,5,gold);
- case 6:return rect(7,0,1,4,ink)+path('M7 2h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1V8h2V6h2V4h2z')+path('M7 4h2v2h2v2h2v2h-2v2H9v2H7v-2H5v-2H3V8h2V6h2z',green)+rect(7,8,2,2,gold)+rect(5,6,2,2,gold)+rect(9,10,2,2,gold);
- case 7:return rect(1,1,1,15,ink)+box(2,1,14,10,paper)+[2,4,6,8].map(y=>rect(3,y,12,1,red)).join('')+rect(3,2,6,5,'#19367f')+rect(4,3,2,3,gold)+rect(7,4,1,1,gold);
- case 8:return path('M8 0h1v3h2v4H9v2H6V7H5V4h2V2h1z',gold)+rect(7,5,2,4,red)+path('M0 8h16v3h-2v2h-2v2H4v-2H2v-2H0z')+rect(1,9,14,2,red)+rect(4,11,8,2,gold);
- case 9:return box(1,5,14,10,red)+box(0,4,16,4,gold)+rect(7,4,2,10,gold)+box(3,0,5,5,red)+box(8,0,5,5,red);
- case 10:return box(1,3,14,11,paper)+rect(2,4,12,2,red)+rect(4,1,2,4,ink)+rect(10,1,2,4,ink)+rect(4,8,3,3,green)+rect(9,8,3,3,ink);
- case 11:return box(1,1,14,11,'#7edcd9')+rect(6,12,4,2,ink)+rect(4,14,8,1,ink)+rect(3,3,6,1,paper)+rect(3,4,1,3,paper);
- case 12:return box(1,4,14,10,'#ffe59a')+path('M1 4h2v2h2v1h2v1h2V7h2V6h2V4h2v2h-2v1h-2v1H9v1H7V8H5V7H3V6H1z');
- }
-}
-const groups=months.map(([label])=>label.split(' & ').map(a=>actions.indexOf(a)));
-const badge=i=>`<span class="tag" style="--c:${colors[i]}">${svg(16,16,16,sprite(i,colors[i]))}${actions[i]}</span>`;
-const folder=i=>svg(26,22,42,box(1,2,11,6,colors[i])+box(1,5,24,16,colors[i])+rect(2,6,22,2,paper)+`<g transform="translate(6 6) scale(.85)">${sprite(i,colors[i])}</g>`);
-const art=[12,5,6,2,3,11,3,7,10,8,1,9];
-$('grid').innerHTML=names.map((name,m)=>`<button class="month" data-month="${m}"><b>${name}</b>${svg(16,16,39,sprite(art[m],colors[groups[m][0]]))}<span class="badges">${groups[m].map(badge).join('')}</span></button>`).join('');
-$('filters').innerHTML=['All',...actions].map((a,i)=>`<button data-filter="${i-1}" aria-pressed="${!i}">${i?`<span class="dot" style="--c:${colors[i-1]}"></span>`:''}${a}</button>`).join('');
-$('folders').innerHTML=actions.map((a,i)=>`<button class="folder" data-folder="${i}">${folder(i)}${a}</button>`).join('');
-const matches=i=>names.map((_,m)=>m).filter(m=>groups[m].includes(i));
-function highlight(i){
- Array.from($('filters').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i+1)));
- Array.from($('grid').children).forEach((b,m)=>b.className='month'+(i<0?'':groups[m].includes(i)?' match':' other'));
- $('status').textContent=i<0?'Select a month or open a tips folder.':actions[i]+': '+matches(i).map(m=>names[m]).join(', ');
-}
-const panel=$('panel');
-const year='<button data-return>Year overview</button>';
-const monthLink=(m,label)=>`<button data-month="${m}">${label||names[m]}</button>`;
-function show(caption,title,body,nav=year){
- $('caption').textContent=caption;
- $('detail').innerHTML=`<h2 tabindex="-1" id="heading">${title}</h2>`+body;
- $('nav').innerHTML=nav;
- if(!panel.open)panel.showModal();
- panel.scrollTop=0;$('heading').focus({preventScroll:true});beep(690);
-}
-function month(m){
- const links=groups[m].map(i=>`<button data-folder="${i}" data-from="${m}">Open ${actions[i]} tips</button>`).join('');
- show('Job Switch Calendar',names[m]+' 2027',`<div class="badges">${groups[m].map(badge).join('')}</div><p>${months[m][1]}</p><small>Suggested timing only. Hiring varies by employer and industry.</small>${links}`,
- (m?monthLink(m-1,'← '+names[m-1].slice(0,3)):'')+year+(m<11?monthLink(m+1,names[m+1].slice(0,3)+' →'):''));
-}
-function guide(i,from){
- const [intro,list]=tips[actions[i]];
- show('Job Switch Tips',actions[i],`<p>${intro}</p><ul>${list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul><b>Suggested months</b><div>${matches(i).map(m=>monthLink(m)).join('')}</div>`,(from!==undefined?monthLink(+from,'← '+names[from]):'')+year);
-}
-let audio,enabled=false;
-function mute(){enabled=false;$('sound').textContent='Sound: Off';$('sound').setAttribute('aria-pressed','false')}
-function beep(freq){
- if(!enabled)return;
- try{
-  const tone=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime;
-  tone.frequency.value=freq;gain.gain.setValueAtTime(.045,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.09);
-  tone.connect(gain).connect(audio.destination);tone.start();tone.stop(t+.1);
- }catch{mute()}
-}
-$('sound').onclick=async()=>{
- if(enabled)return mute();
- try{
-  audio??=new AudioContext();await audio.resume();if(audio.state!=='running')throw Error();
-  enabled=true;$('sound').textContent='Sound: On';$('sound').setAttribute('aria-pressed','true');beep(540);
- }catch{mute();$('status').textContent='Sound unavailable. You can still explore every month.'}
-};
-$('help').onclick=()=>show('Career OS 2027','How to explore',`<p>Choose a month to see a suggested career move and why it might fit. Use the action filters to highlight matching months. February appears under both Apply and Interview.</p><p>Open a folder for preparation tips and links back to the calendar. Press Escape to close a window.</p><p>Use these suggestions as a starting point, not a hiring forecast.</p>`);
-$('close').onclick=()=>panel.close();panel.onclose=()=>beep(330);
-document.addEventListener('click',event=>{
- const b=event.target.closest('button');if(!b)return;
- const d=b.dataset;
- if('filter' in d){highlight(+d.filter);beep(430)}
- if('month' in d)month(+d.month);
- if('folder' in d)guide(+d.folder,d.from);
- if('return' in d){highlight(-1);panel.close()}
+const el=id=>document.getElementById(id);
+const pages=Array.from(document.querySelectorAll('section'));
+const menu=el('menu'), prev=el('prev'), next=el('next'), full=el('full');
+const number=n=>String(n).padStart(2,'0');
+let current=0;
+const links=pages.map((page,i)=>{
+  page.setAttribute('aria-label',page.dataset.name);
+  return ['list','segments'].map(id=>{
+    const button=document.createElement('button');
+    const label=number(i+1)+'  '+page.dataset.name;
+    if(id==='list') button.textContent=label;
+    button.title=label;
+    button.setAttribute('aria-label',label);
+    button.onclick=()=>show(i);
+    el(id).append(button);
+    return button;
+  });
 });
+function show(i){
+  if(menu.open) menu.close();
+  if(i<0 || i>=pages.length) return;
+  const moveFocus=pages[current].contains(document.activeElement) || (i===0 && document.activeElement===prev);
+  current=i;
+  pages.forEach((page,j)=>{
+    page.hidden=i!==j;
+    links[j].forEach(link=>{
+      if(i===j) link.setAttribute('aria-current','step');
+      else link.removeAttribute('aria-current');
+    });
+  });
+  prev.disabled=i===0;
+  const last=i===pages.length-1;
+  el('action').textContent=last?'Restart':'Next';
+  next.setAttribute('aria-label',last?'Restart briefing':'Next section');
+  el('arrow').setAttribute('d',last?'M4 4v6h6M4 10a8 8 0 1 1 1 7':'M4 12h16m-7-7 7 7-7 7');
+  el('count').innerHTML=number(i+1)+' <span>/ '+number(pages.length)+'</span>';
+  el('name').textContent=pages[i].dataset.name;
+  el('stage').scrollTop=0;
+  if(moveFocus) next.focus({preventScroll:true});
+  if(!i) draw();
+}
+function collapse(){document.querySelectorAll('details[open]').forEach(d=>d.open=false)}
+function restart(){collapse();show(0)}
+prev.onclick=()=>show(current-1);
+next.onclick=()=>current===pages.length-1?restart():show(current+1);
+el('restart').onclick=restart;
+el('summary').onclick=()=>show(1);
+el('overview').onclick=()=>{menu.showModal();links[current][0].focus()};
+el('close').onclick=()=>menu.close();
+document.addEventListener('keydown',event=>{
+  if(menu.open||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  const targets={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:pages.length-1};
+  if(event.key==='Escape')collapse();
+  else if(Object.hasOwn(targets,event.key)){event.preventDefault();show(targets[event.key])}
+});
+full.hidden=!document.fullscreenEnabled;
+full.onclick=async()=>{
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{full.hidden=true}
+};
+document.addEventListener('fullscreenchange',()=>{
+  full.title=document.fullscreenElement?'Exit fullscreen':'Enter fullscreen';
+  full.setAttribute('aria-label',full.title);
+});
+// Layered blue ridgelines, drawn only when the cover changes size.
+function draw(){
+  if(current)return;
+  const canvas=el('wave'),ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight,small=w<=760;
+  if(!w||!h)return;
+  const scale=Math.min(window.devicePixelRatio||1,2,3200/w,2400/h);
+  canvas.width=w*scale;canvas.height=h*scale;
+  ctx.scale(scale,scale);
+  const layers=[
+    [.92,.55,.80,.71,.12,1.02,.21,'#b4d6ff','#f3f8ff'],
+    [.99,.66,.76,.77,.47,1.01,.30,'#75aeff','#edf6ff'],
+    [1.07,.64,1.04,.76,.18,1.04,.49,'#428dff','#c5e2ff'],
+    [1.09,.71,.84,.87,.74,1.02,.40,'#1464ee','#94cdff'],
+    [1.17,.69,1.08,.83,.42,1.05,.68,'#1047da','#5caaff'],
+    [1.23,.70,.98,.90,.94,1.01,.61,'#072f9f','#1068f2']
+  ];
+  const y=v=>h*(small?.68+.32*v:v);
+  const fade=ctx.createLinearGradient(0,0,w,0);
+  fade.addColorStop(0,'white');fade.addColorStop(small?.09:.41,'#ffffffed');fade.addColorStop(small?.65:.74,'#ffffff00');
+  for(const [start,a,b,c,d,e,f,top,bottom] of layers){
+    const curve=t=>{
+      ctx.beginPath();ctx.moveTo(-w*.12,y(start+t*.25));
+      ctx.bezierCurveTo(w*(a-.24*t),y(b+.36*t),w*(c+.13*t),y(d+.6*t),w*e,y(f+.44*t));
+    };
+    const grad=ctx.createLinearGradient(w*.77,y(d),w*.57,y(1.18));
+    grad.addColorStop(0,top);grad.addColorStop(1,bottom);
+    curve(0);ctx.lineTo(w*1.1,h*1.4);ctx.lineTo(-w*.12,h*1.4);ctx.fillStyle=grad;ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.37)';ctx.lineWidth=.85;
+    for(let n=0;n<65;n++){curve(n/64);ctx.stroke()}
+  }
+  ctx.globalCompositeOperation='destination-out';ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);
+}
+window.addEventListener('resize',draw);
+document.body.classList.add('ready');
+show(0);
 </script>
 </body>
 </html>
